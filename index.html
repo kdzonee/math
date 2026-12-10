@@ -3,45 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>기초 수학 징검다리 무한 학습지 생성기 (완전판 v4.0)</title>
+<title>기초 수학 징검다리 무한 학습지 생성기 v4.1 (1~12단계 완전판)</title>
 <style>
-  /* ==========================================================================
-   * 1. 디자인 토큰 & 기본 설정 (외부 CDN 없는 순수 CSS)
-   * ========================================================================== */
+  /* ================= 1. 디자인 토큰 & 기본 설정 ================= */
   :root {
     --bg: #f1f5f9;
     --surface: #ffffff;
     --ink: #0f172a;
     --ink-sub: #475569;
-    --border: #cbd5e1;
-    --border-light: #e2e8f0;
-    --primary: #4f46e5;
-    --primary-dark: #4338ca;
-    --primary-soft: #eef2ff;
-
-    /* 교과 색채 시스템 */
-    --plus-ink: #1d4ed8;
-    --plus-bg: #eff6ff;
-    --plus-border: #3b82f6;
-
-    --minus-ink: #dc2626;
-    --minus-bg: #fef2f2;
-    --minus-border: #ef4444;
-
-    --tens-ink: #15803d;
-    --tens-bg: #f0fdf4;
-    --tens-border: #22c55e;
-
-    --ones-ink: #1d4ed8;
-    --ones-bg: #eff6ff;
-    --ones-border: #3b82f6;
-
-    --accent-orange: #ea580c;
-    --accent-orange-bg: #fff7ed;
-    --accent-amber: #d97706;
-    --accent-amber-bg: #fffbeb;
-    --accent-emerald: #059669;
-    --accent-emerald-bg: #ecfdf5;
+    --border: #e2e8f0;
+    --border-strong: #94a3b8;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --red: #dc2626;
+    --red-dark: #b91c1c;
+    --red-soft: #fef2f2;
+    --green: #059669;
+    --green-dark: #047857;
+    --green-soft: #ecfdf5;
+    --orange: #ea580c;
+    --orange-soft: #fff7ed;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
   }
 
   * {
@@ -49,304 +36,268 @@
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-
   html, body {
     margin: 0;
     padding: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
     line-height: 1.4;
     -webkit-tap-highlight-color: transparent;
   }
-
   button, input, select { font-family: inherit; }
   button { cursor: pointer; }
 
-  /* ==========================================================================
-   * 2. 상단 고정 컨트롤 패널 (인쇄 시 숨김)
-   * ========================================================================== */
-  .control-bar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(8px);
-    border-bottom: 1.5px solid var(--border);
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-  }
-
-  .cb-inner {
-    max-width: 1240px;
+  /* ================= 2. 교사용 상단 컨트롤 패널 ================= */
+  .app-shell {
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 12px 16px;
+    padding: 16px 14px 80px;
   }
-
-  .cb-top {
+  .control-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .cp-top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
   }
-
-  .app-title-wrap {
+  .brand-title {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
     display: flex;
     align-items: center;
     gap: 8px;
   }
-
-  .app-title {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 900;
-    color: var(--ink);
-    letter-spacing: -0.02em;
+  .brand-sub {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    color: var(--ink-sub);
+    font-weight: 600;
   }
-
-  .ver-badge {
-    background: var(--primary-soft);
-    color: var(--primary);
-    font-size: 0.72rem;
-    font-weight: 900;
-    padding: 3px 8px;
-    border-radius: 999px;
-  }
-
   .mode-switch {
     display: inline-flex;
-    background: #e2e8f0;
-    padding: 3px;
-    border-radius: 11px;
-    gap: 3px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
   }
-
   .mode-btn {
     border: none;
     background: transparent;
     color: var(--ink-sub);
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     font-weight: 800;
-    padding: 7px 14px;
-    border-radius: 8px;
+    padding: 8px 14px;
+    border-radius: 9px;
     transition: all 0.15s;
   }
-
   .mode-btn.active {
-    background: #ffffff;
-    color: var(--primary);
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    background: #0f172a;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
   }
 
-  .meta-inputs {
+  /* 4개 영역 12단계 그리드 */
+  .domains-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 960px) { .domains-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .domains-grid { grid-template-columns: 1fr; } }
+
+  .domain-card {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    background: #f8fafc;
+  }
+  .domain-card.d1 { border-top: 4px solid var(--blue); }
+  .domain-card.d2 { border-top: 4px solid var(--amber); }
+  .domain-card.d3 { border-top: 4px solid var(--green); }
+  .domain-card.d4 { border-top: 4px solid var(--purple); }
+
+  .domain-label {
+    font-size: 0.74rem;
+    font-weight: 900;
+    color: var(--ink-sub);
+    margin-bottom: 7px;
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .step-btn {
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 9px;
+    border-radius: 9px;
+    transition: all 0.14s;
+    display: flex;
     align-items: center;
     gap: 6px;
   }
+  .step-btn:hover { border-color: var(--border-strong); background: #f1f5f9; }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .d1 .step-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .d2 .step-btn.active { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .d3 .step-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+  .d4 .step-btn.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .step-btn.active .step-num { background: rgba(255,255,255,0.25); color: #fff; }
 
-  .txt-input {
+  /* 설정 행 */
+  .cp-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding-top: 10px;
+    margin-top: 10px;
+    border-top: 1px solid #f1f5f9;
+  }
+  .cp-label {
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: var(--ink-sub);
+    min-width: 64px;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
     border: 1.5px solid var(--border);
-    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 9px;
+    transition: all 0.14s;
+  }
+  .pill:hover:not(:disabled) { border-color: var(--border-strong); }
+  .pill.active { background: #0f172a; border-color: #0f172a; color: #fff; }
+  .pill:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .cp-input {
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
     padding: 6px 10px;
     font-size: 0.82rem;
     font-weight: 700;
     background: #f8fafc;
     color: var(--ink);
   }
-  .txt-input:focus { outline: none; border-color: var(--primary); background: #fff; }
-  .txt-input.school { width: 175px; }
-  .txt-input.student { width: 120px; }
-
-  /* 4개 영역 12단계 그리드 */
-  .stage-groups {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  @media (max-width: 960px) {
-    .stage-groups { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 560px) {
-    .stage-groups { grid-template-columns: 1fr; }
-  }
-
-  .stage-group {
-    background: #f8fafc;
-    border: 1px solid var(--border-light);
-    border-radius: 12px;
-    padding: 7px 8px;
-  }
-
-  .sg-title {
-    font-size: 0.72rem;
-    font-weight: 900;
-    color: var(--ink-sub);
-    margin-bottom: 5px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .sg-btns {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .stage-btn {
-    text-align: left;
-    border: 1.5px solid var(--border-light);
-    background: #ffffff;
-    color: #334155;
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 5px 8px;
-    border-radius: 7px;
-    transition: all 0.12s;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .stage-btn:hover { border-color: var(--primary); color: var(--primary); }
-  .stage-btn.active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #ffffff;
-    font-weight: 800;
-  }
-
-  /* 세부 옵션 바 */
-  .options-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 14px;
-    padding-top: 8px;
-    border-top: 1px solid var(--border-light);
-  }
-
-  .opt-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .opt-label {
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: var(--ink-sub);
-  }
-
-  .pill-btn {
+  .cp-input:focus { outline: none; border-color: var(--blue); background: #fff; }
+  .cp-select {
     border: 1.5px solid var(--border);
-    background: #ffffff;
-    color: #334155;
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 8px;
-    transition: all 0.12s;
-  }
-  .pill-btn:hover { border-color: #64748b; }
-  .pill-btn.active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #ffffff;
-  }
-
-  .sel-box {
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    padding: 5px 9px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    background: #ffffff;
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    background: #fff;
     color: var(--ink);
   }
-
-  .chk-label {
+  .cp-check {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-size: 0.8rem;
+    gap: 6px;
+    font-size: 0.82rem;
     font-weight: 800;
     color: #334155;
     cursor: pointer;
     user-select: none;
   }
-
-  .action-btns {
-    margin-left: auto;
+  .cp-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
+    margin-left: auto;
   }
-
-  .btn-act {
+  .btn-action {
     border: none;
-    border-radius: 9px;
-    padding: 7px 14px;
-    font-size: 0.84rem;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 0.85rem;
     font-weight: 800;
-    color: #ffffff;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     transition: transform 0.1s, opacity 0.15s;
   }
-  .btn-act:active { transform: scale(0.97); }
-  .btn-gen { background: var(--primary); }
-  .btn-gen:hover { background: var(--primary-dark); }
-  .btn-print { background: #0f172a; }
-  .btn-print:hover { background: #1e293b; }
-
-  /* ==========================================================================
-   * 3. A4 용지 시뮬레이션 & 밀도별 자동 레이아웃 (8/12/16/20문제)
-   * ========================================================================== */
-  .main-container {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 20px 12px 60px;
+  .btn-action:active { transform: scale(0.97); }
+  .btn-refresh { background: var(--blue); color: #fff; }
+  .btn-print { background: #0f172a; color: #fff; }
+  .hint-auto-note {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--amber);
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    padding: 3px 9px;
+    border-radius: 999px;
   }
 
-  .sheets-container {
+  /* ================= 3. A4 용지 & 꽉 찬 레이아웃 ================= */
+  .pages-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
+    gap: 24px;
   }
-
-  .a4-sheet {
+  .worksheet-page {
     width: 210mm;
-    min-height: 282mm;
+    min-height: 297mm;
     background: #ffffff;
     padding: 10mm 11mm;
     border-radius: 6px;
     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    color: #111111;
+    color: #111;
     position: relative;
   }
-
   @media screen and (max-width: 820px) {
-    .a4-sheet { width: 100%; min-height: auto; padding: 14px; }
+    .worksheet-page { width: 100%; min-height: auto; padding: 14px; }
   }
 
-  /* 시트 헤더 */
-  .sheet-header {
-    border-bottom: 2.4px solid #0f172a;
+  .ws-header {
+    border-bottom: 2.4px solid #111;
     padding-bottom: 6px;
     margin-bottom: 8px;
+    flex-shrink: 0;
   }
-  .sh-top {
+  .ws-header-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -355,64 +306,60 @@
     color: #334155;
     margin-bottom: 3px;
   }
-  .sh-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-  .sh-badge {
-    border: 1.6px solid #0f172a;
+  .ws-badge {
+    display: inline-block;
+    border: 1.8px solid #111;
     border-radius: 999px;
     padding: 1px 9px;
     font-weight: 900;
-    color: #0f172a;
-    background: #ffffff;
+    color: #111;
   }
-  .sh-badge.dark { background: #0f172a; color: #ffffff; }
-  .sh-badge.hint-high { background: #eef2ff; border-color: #4f46e5; color: #3730a3; }
-  .sh-badge.hint-med { background: #fffbeb; border-color: #d97706; color: #92400e; }
-  .sh-badge.hint-none { background: #f1f5f9; border-color: #475569; color: #1e293b; }
-
-  .sh-title-row {
+  .ws-page-tag {
+    display: inline-block;
+    background: #111;
+    color: #fff;
+    border-radius: 5px;
+    padding: 1px 8px;
+    font-weight: 800;
+    margin-left: 5px;
+  }
+  .ws-title-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-end;
     gap: 8px;
   }
-  .sh-title {
+  .ws-title {
     margin: 0;
     font-size: 1.32rem;
     font-weight: 900;
     letter-spacing: -0.02em;
   }
-  .sh-meta {
+  .ws-meta {
     display: flex;
     gap: 12px;
     font-size: 0.84rem;
     font-weight: 800;
   }
-  .sh-line {
+  .ws-meta-line {
     display: inline-block;
     min-width: 72px;
-    border-bottom: 1.6px solid #0f172a;
+    border-bottom: 1.8px solid #111;
     text-align: center;
   }
-  .sh-guide {
+  .ws-guide {
     margin-top: 6px;
     background: #f8fafc;
-    border: 1.3px solid #475569;
-    border-radius: 7px;
-    padding: 4px 9px;
+    border: 1.4px solid #334155;
+    border-radius: 8px;
+    padding: 4px 10px;
     font-size: 0.8rem;
     font-weight: 800;
     color: #0f172a;
   }
-
-  .sheet-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .sheet-footer {
-    margin-top: 8px;
+  .ws-footer {
+    margin-top: 7px;
     padding-top: 5px;
     border-top: 1.4px dashed #94a3b8;
     display: flex;
@@ -420,552 +367,463 @@
     font-size: 0.72rem;
     font-weight: 700;
     color: #475569;
+    flex-shrink: 0;
   }
 
-  /* 문제 그리드 & 밀도(Density) 자동 압축 */
-  .q-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px 11px;
+  /* 문제 그리드 (A4 세로 꽉 채우기) */
+  .ws-body {
     flex: 1;
-    align-content: start;
-  }
-
-  /* 8문제: 여유롭게 */
-  .density-8 .q-grid { gap: 12px 14px; }
-  .density-8 .q-card { padding: 11px 13px; }
-
-  /* 12문제: 표준 균형 */
-  .density-12 .q-grid { gap: 8px 10px; }
-  .density-12 .q-card { padding: 8px 10px; }
-  .density-12 .math-expr { font-size: 1.12rem; }
-  .density-12 .ans-box { width: 38px; height: 36px; font-size: 1.15rem; }
-
-  /* 16문제: 컴팩트 (시각 요소 축소 / 세로형은 4열) */
-  .density-16 .q-grid { gap: 6px 8px; }
-  .density-16 .q-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
-  .density-16 .q-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-  .density-16 .q-card { padding: 6px 8px; gap: 4px; }
-  .density-16 .math-expr { font-size: 1.02rem; }
-  .density-16 .ans-box { width: 34px; height: 32px; font-size: 1.05rem; }
-  .density-16 .q-num { width: 19px; height: 19px; font-size: 0.72rem; }
-  .density-16 .u-circle { width: 17px; height: 17px; font-size: 0.65rem; }
-  .density-16 .tf-grid { grid-template-columns: repeat(5, 17px); grid-template-rows: repeat(2, 17px); }
-  .density-16 .tf-dot { width: 11px; height: 11px; font-size: 0.56rem; }
-
-  /* 20문제: 고밀도 (세로/단순식은 4열, 일반은 2~3열) */
-  .density-20 .q-grid { gap: 5px 7px; }
-  .density-20 .q-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
-  .density-20 .q-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-  .density-20 .q-card { padding: 5px 7px; gap: 3px; border-radius: 9px; }
-  .density-20 .math-expr { font-size: 0.96rem; }
-  .density-20 .ans-box { width: 32px; height: 30px; font-size: 0.98rem; }
-  .density-20 .q-num { width: 18px; height: 18px; font-size: 0.68rem; }
-  .density-20 .u-circle { width: 15px; height: 15px; font-size: 0.6rem; }
-  .density-20 .tf-grid { grid-template-columns: repeat(5, 15px); grid-template-rows: repeat(2, 15px); }
-  .density-20 .tf-dot { width: 10px; height: 10px; font-size: 0.52rem; }
-  .density-20 .mini-train-cell { height: 17px; font-size: 0.64rem; }
-
-  @media screen and (max-width: 720px) {
-    .q-grid, .q-grid.cols-3, .q-grid.cols-4 { grid-template-columns: 1fr !important; }
-  }
-
-  /* 문제 카드 공통 */
-  .q-card {
-    border: 1.5px solid #334155;
-    border-radius: 10px;
-    padding: 9px 11px;
-    background: #ffffff;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    min-height: 0;
+  }
+  .problem-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 9px 11px;
+    align-content: stretch;
+  }
+  .problem-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .problem-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  /* 밀도별 자동 축소 (12 / 16 / 20문제) */
+  .density-8 .q-card { padding: 11px 13px; }
+  .density-12 .problem-grid { gap: 7px 10px; }
+  .density-12 .q-card { padding: 7px 10px; }
+  .density-16 .problem-grid { gap: 5px 8px; }
+  .density-16 .q-card { padding: 5px 8px; gap: 3px; border-radius: 9px; }
+  .density-16 .expr-main { font-size: 1.02rem; }
+  .density-16 .ans-box { width: 34px; height: 32px; font-size: 1.05rem; }
+  .density-16 .ans-box.wide { width: 42px; }
+  .density-16 .u-dot { width: 17px; height: 17px; font-size: 0.65rem; }
+  .density-16 .tf-grid { grid-template-columns: repeat(5, 16px); grid-template-rows: repeat(2, 16px); }
+  .density-16 .tf-dot { width: 10px; height: 10px; }
+  .density-16 .ms-cell { height: 17px; font-size: 0.64rem; }
+  .density-16 .brake-tag { font-size: 0.66rem; padding: 1px 6px; }
+
+  .density-20 .problem-grid { gap: 4px 7px; }
+  .density-20 .q-card { padding: 4px 7px; gap: 2px; border-radius: 8px; }
+  .density-20 .q-num { width: 18px; height: 18px; font-size: 0.68rem; }
+  .density-20 .expr-main { font-size: 0.94rem; }
+  .density-20 .ans-box { width: 30px; height: 28px; font-size: 0.95rem; border-width: 1.8px; }
+  .density-20 .ans-box.wide { width: 38px; }
+  .density-20 .u-dot { width: 15px; height: 15px; font-size: 0.58rem; }
+  .density-20 .u-strip { padding: 2px 5px; }
+  .density-20 .tf-grid { grid-template-columns: repeat(5, 14px); grid-template-rows: repeat(2, 14px); }
+  .density-20 .tf-dot { width: 8px; height: 8px; }
+  .density-20 .ms-cell { height: 15px; font-size: 0.58rem; }
+  .density-20 .brake-tag { font-size: 0.62rem; padding: 1px 5px; }
+  .density-20 .sub-eq { font-size: 0.76rem; }
+
+  .q-card {
+    border: 1.5px solid #334155;
+    border-radius: 11px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     gap: 5px;
     break-inside: avoid;
     page-break-inside: avoid;
+    position: relative;
   }
-
   .q-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
   }
-
   .q-num {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 21px;
     height: 21px;
-    border: 1.7px solid #0f172a;
+    border: 1.6px solid #111;
     border-radius: 50%;
     font-size: 0.75rem;
     font-weight: 900;
     flex-shrink: 0;
-    background: #ffffff;
+    background: #fff;
   }
-
-  .math-expr {
-    font-size: 1.15rem;
+  .expr-main {
+    font-size: 1.14rem;
     font-weight: 900;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     flex-wrap: wrap;
   }
-
+  .sub-eq {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #475569;
+    margin-left: 26px;
+  }
   .ans-box {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 38px;
-    border: 2px solid #0f172a;
-    border-radius: 6px;
-    font-size: 1.2rem;
+    width: 38px;
+    height: 36px;
+    border: 2px solid #111;
+    border-radius: 7px;
+    font-size: 1.15rem;
     font-weight: 900;
-    background: #ffffff;
+    background: #fff;
     flex-shrink: 0;
   }
   .ans-box.wide { width: 48px; }
-  .ans-box.sm { width: 30px; height: 28px; font-size: 0.95rem; border-width: 1.6px; }
+  .ans-box.sm { width: 28px; height: 26px; font-size: 0.9rem; border-width: 1.6px; }
 
-  /* ==========================================================================
-   * 4. 수학 시각 징검다리 컴포넌트 (핵심 수정 및 1~12단계 전용)
-   * ========================================================================== */
-
-  /* 컬러 연산자 배지 */
+  /* ================= 4. 시각 징검다리 컴포넌트 (컬러 & 흑백 대응) ================= */
+  /* 기본(흑백) 스타일 -> body.color-mode 일 때 컬러 오버라이드 */
   .op-plus {
     display: inline-flex; align-items: center; justify-content: center;
     width: 24px; height: 24px; border-radius: 50%;
-    border: 2px solid var(--plus-border); background: var(--plus-bg);
-    color: var(--plus-ink); font-size: 1.15rem; font-weight: 900; line-height: 1;
+    border: 2px solid #111; background: #fff; color: #111;
+    font-size: 1.15rem; font-weight: 900; line-height: 1;
   }
   .op-minus {
     display: inline-flex; align-items: center; justify-content: center;
     width: 24px; height: 24px; border-radius: 6px;
-    border: 2.5px double var(--minus-border); background: var(--minus-bg);
-    color: var(--minus-ink); font-size: 1.2rem; font-weight: 900; line-height: 1;
+    border: 3px double #111; background: #f1f5f9; color: #111;
+    font-size: 1.2rem; font-weight: 900; line-height: 1;
   }
-
-  .banner-plus {
+  .brake-tag {
     display: inline-flex; align-items: center; gap: 4px;
-    background: var(--plus-bg); color: var(--plus-ink);
-    border: 1.6px solid var(--plus-border); border-radius: 999px;
-    padding: 1px 8px; font-size: 0.7rem; font-weight: 900; width: fit-content;
+    padding: 2px 8px; font-size: 0.72rem; font-weight: 900;
+    border-radius: 7px; width: fit-content;
   }
-  .banner-minus {
-    display: inline-flex; align-items: center; gap: 4px;
-    background: var(--minus-bg); color: var(--minus-ink);
-    border: 2.4px double var(--minus-border); border-radius: 7px;
-    padding: 1px 8px; font-size: 0.7rem; font-weight: 900; width: fit-content;
-  }
+  .brake-tag.plus { border: 1.8px solid #111; background: #f8fafc; color: #111; border-radius: 999px; }
+  .brake-tag.minus { border: 3px double #111; background: #f1f5f9; color: #111; }
 
-  /* 3단계 상단 신호등 배너 */
-  .traffic-banner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 8px;
+  .signal-banner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; flex-shrink: 0;
   }
-  .tb-pill {
+  .sig-box {
     display: flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 5px 10px; border-radius: 10px; font-weight: 900; font-size: 0.88rem;
+    padding: 5px 8px; border-radius: 10px; font-weight: 900; font-size: 0.85rem;
   }
-  .tb-pill.plus { background: var(--plus-bg); border: 2px solid var(--plus-border); color: var(--plus-ink); }
-  .tb-pill.minus { background: var(--minus-bg); border: 2.8px double var(--minus-border); color: var(--minus-ink); }
+  .sig-box.plus { border: 2px solid #111; background: #f8fafc; color: #111; }
+  .sig-box.minus { border: 3px double #111; background: #f1f5f9; color: #111; }
+  .sig-op { font-size: 1.5rem; line-height: 1; }
 
-  /* 3단계 보통 모드 기호 먼저 고르기 바 */
-  .precheck-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 4px;
-    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;
-    padding: 2px 6px; font-size: 0.68rem; font-weight: 800;
+  /* 통합 번호 동그라미 틀 (Step 1, 2, 5, 6) */
+  .u-strip-wrap {
+    display: flex; flex-direction: column; gap: 2px;
   }
-  .pc-opt { padding: 1px 5px; border-radius: 4px; font-weight: 900; }
-  .pc-opt.p { color: var(--plus-ink); background: var(--plus-bg); border: 1.2px solid var(--plus-border); }
-  .pc-opt.m { color: var(--minus-ink); background: var(--minus-bg); border: 2px double var(--minus-border); }
-
-  /* [핵심 수정] 통합 번호 동그라미 바 (Stage 1, 2, 5, 6) */
-  .unified-strip-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+  .u-strip-meta {
+    font-size: 0.68rem; font-weight: 800; color: #475569; display: flex; justify-content: space-between;
   }
-  .unified-strip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 7px;
-    background: #f8fafc;
-    border: 1.5px solid #64748b;
-    border-radius: 999px;
+  .u-strip {
+    display: inline-flex; align-items: flex-start; gap: 4px; flex-wrap: wrap;
+    padding: 4px 7px; background: #f8fafc; border: 1.4px solid #94a3b8; border-radius: 8px;
     width: fit-content;
-    max-width: 100%;
-    flex-wrap: wrap;
   }
-  .strip-meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.68rem;
-    font-weight: 900;
-    color: #334155;
-    padding: 0 2px;
+  .u-dot-col {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; position: relative;
   }
-  .strip-callout {
-    color: var(--minus-ink);
-    background: var(--minus-bg);
-    padding: 0 5px;
-    border-radius: 4px;
+  .u-dot {
+    width: 21px; height: 21px; border-radius: 50%;
+    border: 1.8px solid #1e293b; background: #fff; color: #1e293b;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 900; position: relative; user-select: none;
   }
-
-  .u-circle {
-    position: relative;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: 1.8px solid #0f172a;
-    background: #ffffff;
-    color: #0f172a;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.7rem;
-    font-weight: 900;
-    flex-shrink: 0;
-  }
-  .u-circle.blue-fill {
-    background: var(--plus-bg);
-    border-color: var(--plus-border);
-    color: var(--plus-ink);
-  }
-  .u-circle.orange-fill {
-    background: var(--accent-orange-bg);
-    border-color: var(--accent-orange);
-    color: var(--accent-orange);
-  }
-  .u-circle.blue-add {
-    background: var(--plus-bg);
-    border: 1.8px dashed var(--plus-border);
-    color: var(--plus-ink);
-    font-size: 0.62rem;
-  }
-  .u-circle.empty-dash {
-    background: #ffffff;
-    border: 1.6px dashed #64748b;
-    color: #94a3b8;
-  }
-
-  /* 빨간 사선(╱) 오버레이 — 원래 동그라미와 번호가 그대로 보이면서 지워짐을 명확히 표현 */
-  .u-circle.slashed::after,
-  .tf-dot.slashed::after,
-  .b10-unit.slashed::after,
-  .b10-rod.slashed::after {
-    content: "";
-    position: absolute;
-    left: -3px;
-    right: -3px;
-    top: 50%;
-    height: 2.6px;
-    background: var(--minus-ink);
-    transform: rotate(-45deg);
-    border-radius: 2px;
+  .u-dot.filled-a { background: #e2e8f0; border-color: #111; color: #111; }
+  .u-dot.filled-b { background: #cbd5e1; border-color: #334155; color: #111; }
+  .u-dot.dashed-add { border: 1.8px dashed #111; background: #fff; font-size: 0.65rem; }
+  .u-dot-slash-svg {
+    position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px);
     pointer-events: none;
   }
+  .u-dot-cap {
+    font-size: 0.56rem; font-weight: 900; color: #111; white-space: nowrap; line-height: 1.1;
+  }
 
-  /* 인라인 1~10 미니 숫자 기차 */
-  .mini-train-wrap {
-    padding-top: 11px;
-    position: relative;
+  /* 태블릿 클릭 가능한 동그라미 */
+  .interactive-dot { cursor: pointer; transition: transform 0.1s; }
+  .interactive-dot:active { transform: scale(0.9); }
+  .interactive-dot.user-slashed::after {
+    content: "✕";
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: var(--red); font-size: 1.1rem; font-weight: 900;
   }
-  .mini-train {
-    display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    gap: 2px;
-  }
-  .mini-train-cell {
-    height: 20px;
-    border: 1.2px solid #94a3b8;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.7rem;
-    font-weight: 800;
-    color: #64748b;
-    background: #ffffff;
-    position: relative;
-  }
-  .mini-train-cell.start {
-    background: #0f172a;
-    color: #ffffff;
-    border-color: #0f172a;
-    font-weight: 900;
-  }
-  .mini-train-cell.target-p {
-    background: var(--plus-bg);
-    border: 1.8px dashed var(--plus-border);
-    color: var(--plus-ink);
-    font-weight: 900;
-  }
-  .mini-train-cell.target-m {
-    background: var(--minus-bg);
-    border: 1.8px dashed var(--minus-border);
-    color: var(--minus-ink);
-    font-weight: 900;
-  }
-  .mt-arrow {
-    position: absolute;
-    top: -12px;
-    font-size: 0.78rem;
-    font-weight: 900;
-    line-height: 1;
-  }
-  .mt-arrow.right { right: -9px; color: var(--plus-ink); }
-  .mt-arrow.left { left: -9px; color: var(--minus-ink); }
 
-  /* 4단계, 7단계 모으기·가르기 (Number Bond) */
-  .bond-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 2px auto;
-  }
-  .bond-top {
-    width: 44px; height: 32px; border: 2px solid #0f172a; border-radius: 7px;
+  /* 미니 1~10 숫자 기차 */
+  .mini-train-wrap { padding-top: 10px; position: relative; }
+  .mini-train { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; }
+  .ms-cell {
+    height: 19px; border: 1.2px solid #94a3b8; border-radius: 4px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.15rem; font-weight: 900; background: #f8fafc;
+    font-size: 0.68rem; font-weight: 800; color: #64748b; background: #fff; position: relative;
   }
-  .bond-lines { width: 96px; height: 16px; display: block; }
-  .bond-bottom { display: flex; gap: 18px; }
-  .bond-part {
-    width: 40px; height: 32px; border: 2px solid #0f172a; border-radius: 7px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem; font-weight: 900; background: #ffffff;
-  }
+  .ms-cell.start { background: #111; color: #fff; border-color: #111; font-weight: 900; }
+  .ms-cell.target-m { border: 2px dashed #111; background: #f1f5f9; color: #111; font-weight: 900; }
+  .ms-cell.target-p { border: 2px dashed #111; background: #f8fafc; color: #111; font-weight: 900; }
+  .ms-arrow-l { position: absolute; top: -11px; left: -9px; font-size: 0.72rem; font-weight: 900; color: #111; line-height: 1; }
+  .ms-arrow-r { position: absolute; top: -11px; right: -9px; font-size: 0.72rem; font-weight: 900; color: #111; line-height: 1; }
 
-  /* 텐프레임 (Stage 7, 8, 10, 11) */
+  /* Step 3 Medium 기호 체크 바 */
+  .sign-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    background: #f8fafc; border: 1.2px solid #cbd5e1; border-radius: 6px;
+    padding: 2px 6px; font-size: 0.7rem; font-weight: 800;
+  }
+  .sign-pill { padding: 1px 6px; border-radius: 5px; font-weight: 900; }
+  .sign-pill.p { border: 1.5px solid #111; background: #fff; color: #111; }
+  .sign-pill.m { border: 2.5px double #111; background: #f1f5f9; color: #111; }
+
+  /* 텐프레임 (2x5) */
+  .tf-wrap { display: flex; align-items: center; justify-content: center; gap: 6px; }
   .tf-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 20px);
-    grid-template-rows: repeat(2, 20px);
-    border: 1.8px solid #0f172a;
-    width: fit-content;
-    background: #ffffff;
+    display: grid; grid-template-columns: repeat(5, 20px); grid-template-rows: repeat(2, 20px);
+    border: 1.6px solid #111; background: #fff; width: fit-content;
   }
   .tf-cell {
-    border: 1px solid #64748b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border: 1px solid #64748b; display: flex; align-items: center; justify-content: center; position: relative;
   }
   .tf-dot {
+    width: 12px; height: 12px; border-radius: 50%; background: #111; position: relative;
+    display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 900; color: #fff;
+  }
+  .tf-dot.sec { background: #64748b; }
+  .tf-dot.empty-guide { background: #fff; border: 1.4px dashed #64748b; color: #475569; }
+
+  /* 교과서형 모으기·가르기 사각형 2행 표 (v4.1) */
+  .tbx-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 4px;
+  }
+  .tbx-box {
+    width: 100%;
+    max-width: 170px;
+    border: 2px solid #1e293b;
+    border-radius: 5px;
+    background: #fff;
+    overflow: visible;
     position: relative;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
+  }
+  .tbx-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+  .tbx-row-2 .tbx-cell:first-child {
+    border-right: 2px solid #1e293b;
+  }
+  .tbx-row-top {
+    border-bottom: 2px solid #1e293b;
+  }
+  .tbx-row-1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.6rem;
+    width: 100%;
+  }
+  .tbx-cell {
+    min-height: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.22rem;
     font-weight: 900;
-  }
-  .tf-dot.solid { border: 1.5px solid #0f172a; background: #ffffff; color: #0f172a; }
-  .tf-dot.blue { background: var(--plus-border); color: #ffffff; }
-  .tf-dot.orange { background: var(--accent-orange); color: #ffffff; }
-  .tf-dot.orange-dash { background: var(--accent-orange-bg); border: 1.5px dashed var(--accent-orange); color: var(--accent-orange); }
-  .tf-dot.empty-dot { border: 1.4px dashed #94a3b8; color: #94a3b8; }
-
-  .twin-tf {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-
-  /* 세로셈 & 자릿값 가이드 (Stage 5, 10, 11, 12) */
-  .vert-box {
-    display: inline-grid;
-    grid-template-columns: 20px 26px 26px;
-    align-items: center;
-    justify-items: center;
-    font-size: 1.2rem;
-    font-weight: 900;
-    margin: 2px auto;
-  }
-  .vert-box.single-digit {
-    grid-template-columns: 22px 30px;
-  }
-  .v-hdr { font-size: 0.65rem; font-weight: 900; padding: 1px 4px; border-radius: 4px; margin-bottom: 2px; }
-  .v-hdr.tens { color: var(--tens-ink); background: var(--tens-bg); }
-  .v-hdr.ones { color: var(--ones-ink); background: var(--ones-bg); }
-  .v-tens { color: var(--tens-ink); }
-  .v-ones { color: var(--ones-ink); }
-  .v-div { border-right: 1.4px dashed #94a3b8; width: 100%; text-align: center; }
-  .v-line { grid-column: 1 / -1; width: 100%; border-bottom: 2.2px solid #0f172a; margin: 2px 0 4px; }
-  .v-ans-slot {
-    width: 24px; height: 26px; border: 1.5px dashed #94a3b8; border-radius: 4px;
-  }
-
-  /* 12단계 십 모형(막대) & 일 모형(낱개) */
-  .b10-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 4px 6px;
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    border-radius: 7px;
-  }
-  .b10-group { display: flex; align-items: flex-end; gap: 3px; }
-  .b10-rod {
+    color: #0f172a;
+    padding: 3px 4px;
     position: relative;
-    width: 7px;
-    height: 24px;
-    background: var(--tens-border);
-    border: 1.2px solid var(--tens-ink);
-    border-radius: 2px;
   }
-  .b10-units { display: grid; grid-template-columns: repeat(5, 8px); gap: 2px; }
-  .b10-unit {
-    position: relative;
-    width: 8px;
-    height: 8px;
-    background: var(--ones-border);
-    border: 1px solid var(--ones-ink);
-    border-radius: 2px;
-  }
-
-  /* ==========================================================================
-   * 5. 흑백 절약 모드 (body.bw-mode)
-   * ========================================================================== */
-  body.bw-mode .op-plus,
-  body.bw-mode .op-minus,
-  body.bw-mode .banner-plus,
-  body.bw-mode .banner-minus,
-  body.bw-mode .tb-pill.plus,
-  body.bw-mode .tb-pill.minus,
-  body.bw-mode .pc-opt.p,
-  body.bw-mode .pc-opt.m,
-  body.bw-mode .mini-train-cell.target-p,
-  body.bw-mode .mini-train-cell.target-m,
-  body.bw-mode .v-hdr.tens,
-  body.bw-mode .v-hdr.ones,
-  body.bw-mode .strip-callout {
-    background: #ffffff !important;
-    color: #111111 !important;
-    border-color: #111111 !important;
-  }
-  body.bw-mode .u-circle.blue-fill,
-  body.bw-mode .u-circle.orange-fill,
-  body.bw-mode .u-circle.blue-add {
-    background: #ffffff !important;
-    border-color: #111111 !important;
-    color: #111111 !important;
-  }
-  body.bw-mode .tf-dot.blue,
-  body.bw-mode .b10-rod { background: #111111 !important; border-color: #111111 !important; }
-  body.bw-mode .tf-dot.orange,
-  body.bw-mode .b10-unit { background: #64748b !important; border-color: #111111 !important; }
-  body.bw-mode .v-tens, body.bw-mode .v-ones, body.bw-mode .mt-arrow { color: #111111 !important; }
-  body.bw-mode .u-circle.slashed::after,
-  body.bw-mode .tf-dot.slashed::after,
-  body.bw-mode .b10-unit.slashed::after,
-  body.bw-mode .b10-rod.slashed::after { background: #111111 !important; }
-
-  /* ==========================================================================
-   * 6. 태블릿 직접 풀이 모드
-   * ========================================================================== */
-  .tablet-panel {
-    display: none;
-    max-width: 920px;
-    margin: 0 auto;
+  .tbx-cell.is-blank {
     background: #ffffff;
-    border: 1.5px solid var(--border);
-    border-radius: 20px;
-    padding: 20px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
   }
-  .tablet-panel.active { display: block; }
-
-  .tb-header {
+  .tbx-cell .tb-input {
+    width: 52px;
+    height: 34px;
+    font-size: 1.15rem;
+    margin: 2px 0;
+  }
+  .tbx-plus-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid #111;
+    background: #fff;
+    color: #111;
+    font-size: 0.78rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    line-height: 1;
+  }
+  body.color-mode .tbx-plus-badge {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+  }
+  .tbx-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #64748b;
+    line-height: 1;
+    margin: -2px 0;
+  }
+  body.color-mode .tbx-arrows.gather { color: var(--blue); }
+  body.color-mode .tbx-arrows.split { color: var(--orange); }
+  .tbx-mini-dots {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-    border-bottom: 1.5px solid var(--border-light);
+    justify-content: center;
+    gap: 2px;
+    margin-bottom: 2px;
+    max-width: 56px;
   }
-  .tb-score {
-    font-size: 1.05rem;
-    font-weight: 900;
-    color: var(--primary);
-    background: var(--primary-soft);
-    padding: 5px 14px;
-    border-radius: 999px;
+  .tbx-mdot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #334155;
   }
+  body.color-mode .tbx-mdot.c1 { background: var(--blue); }
+  body.color-mode .tbx-mdot.c2 { background: var(--orange); }
 
+  .density-16 .tbx-cell { min-height: 30px; font-size: 1.08rem; }
+  .density-20 .tbx-cell { min-height: 26px; font-size: 1.0rem; padding: 2px; }
+  .density-20 .tbx-mdot { width: 6px; height: 6px; }
+
+  /* 세로셈 (Vertical Math) */
+  .vert-wrap {
+    display: inline-flex; flex-direction: column; align-items: flex-end;
+    font-size: 1.28rem; font-weight: 900; line-height: 1.25; margin: 0 auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .vert-line {
+    width: 100%; min-width: 68px; border-bottom: 2.2px solid #111; margin: 2px 0 4px;
+  }
+  .vert-pv {
+    display: grid; grid-template-columns: 22px 28px 28px; text-align: center; align-items: center;
+  }
+  .vert-pv-hdr { font-size: 0.64rem; font-weight: 900; padding-bottom: 2px; }
+  .vert-pv-ten { border-right: 1.4px dashed #94a3b8; }
+
+  /* 자릿값 블록 (Step 12 도움 많음) */
+  .pv-blocks {
+    display: flex; align-items: flex-end; gap: 6px; padding: 3px 6px;
+    background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 7px; width: fit-content;
+  }
+  .ten-rod {
+    width: 8px; height: 24px; border: 1.4px solid #111; border-radius: 2px; background: #94a3b8; position: relative;
+  }
+  .one-sq {
+    width: 8px; height: 8px; border: 1.4px solid #111; border-radius: 2px; background: #cbd5e1; position: relative;
+  }
+  .pv-ones-grid { display: grid; grid-template-columns: repeat(3, 8px); gap: 2px; }
+
+  /* ================= 5. 컬러 강조 모드 (body.color-mode) ================= */
+  body.color-mode .op-plus { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  body.color-mode .op-minus { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+  body.color-mode .brake-tag.plus { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+  body.color-mode .brake-tag.minus { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); }
+  body.color-mode .sig-box.plus { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+  body.color-mode .sig-box.minus { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); }
+  body.color-mode .u-dot.filled-a { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+  body.color-mode .u-dot.filled-b { border-color: var(--orange); background: var(--orange-soft); color: var(--orange); }
+  body.color-mode .u-dot.dashed-add { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  body.color-mode .u-dot-cap { color: var(--red-dark); }
+  body.color-mode .ms-cell.target-m { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); }
+  body.color-mode .ms-cell.target-p { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+  body.color-mode .ms-arrow-l { color: var(--red); }
+  body.color-mode .ms-arrow-r { color: var(--blue); }
+  body.color-mode .sign-pill.p { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+  body.color-mode .sign-pill.m { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); }
+  body.color-mode .tf-dot { background: var(--blue); }
+  body.color-mode .tf-dot.sec { background: var(--orange); }
+  body.color-mode .tf-dot.empty-guide { background: #fff; border-color: var(--blue); color: var(--blue); }
+  body.color-mode .pv-ten-color { color: var(--green-dark); }
+  body.color-mode .pv-one-color { color: var(--blue-dark); }
+  body.color-mode .ten-rod { background: #34d399; border-color: var(--green-dark); }
+  body.color-mode .one-sq { background: #60a5fa; border-color: var(--blue-dark); }
+
+  /* ================= 6. 태블릿 직접 풀이 모드 ================= */
+  .tablet-shell {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .tb-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .tb-page-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+  }
   .tb-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
     gap: 12px;
   }
-
   .tb-card {
-    border: 2px solid var(--border-light);
-    border-radius: 14px;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
     padding: 14px;
-    background: #ffffff;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    transition: all 0.15s;
+    transition: border-color 0.15s, background 0.15s;
   }
-  .tb-card.is-selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
-  .tb-card.is-correct { border-color: var(--accent-emerald); background: var(--accent-emerald-bg); }
-  .tb-card.is-wrong { border-color: var(--minus-border); background: var(--minus-bg); }
+  .tb-card.is-correct { border-color: var(--green); background: var(--green-soft); }
+  .tb-card.is-wrong { border-color: var(--red); background: var(--red-soft); }
 
-  .tb-lock-row {
-    display: flex;
-    gap: 6px;
-  }
-  .tb-sign-btn {
-    flex: 1;
-    border: 2px solid var(--border);
-    background: #f8fafc;
-    color: var(--ink);
-    font-size: 0.85rem;
-    font-weight: 900;
-    padding: 7px 6px;
+  .tb-input {
+    width: 62px;
+    height: 44px;
+    border: 2.4px solid var(--blue);
     border-radius: 10px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--blue-dark);
+    background: #fff;
   }
-  .tb-sign-btn.unlocked-p { background: var(--plus-ink); border-color: var(--plus-ink); color: #ffffff; }
-  .tb-sign-btn.unlocked-m { background: var(--minus-ink); border-color: var(--minus-ink); color: #ffffff; }
+  .tb-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25); }
+  .tb-input.active-focus { background: var(--blue-soft); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25); }
+  .tb-input.locked {
+    border-color: #cbd5e1; background: #f1f5f9; color: #94a3b8; cursor: not-allowed;
+  }
 
-  .tb-ans-btn {
-    min-width: 56px;
-    height: 46px;
-    border: 2.5px solid var(--primary);
-    border-radius: 10px;
-    background: #ffffff;
-    color: var(--primary);
-    font-size: 1.35rem;
-    font-weight: 900;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 10px;
+  .tb-lock-row { display: flex; gap: 6px; }
+  .tb-lock-btn {
+    flex: 1; border: 2px solid var(--border-strong); background: #fff; border-radius: 10px;
+    padding: 7px; font-size: 0.84rem; font-weight: 900; color: var(--ink);
   }
-  .tb-ans-btn.locked {
-    border-color: #cbd5e1;
-    background: #f1f5f9;
-    color: #94a3b8;
-    cursor: not-allowed;
-    font-size: 1.15rem;
-  }
+  .tb-lock-btn.ok-plus { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .tb-lock-btn.ok-minus { background: var(--red); border-color: var(--red); color: #fff; }
 
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
@@ -974,433 +832,344 @@
   }
   .shake { animation: shake 0.28s ease-in-out; }
 
-  .keypad-box {
-    margin-top: 16px;
-    background: #f8fafc;
-    border: 1.5px solid var(--border);
-    border-radius: 16px;
-    padding: 14px;
-  }
-  .keypad-digits {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-  }
-  .k-btn {
-    border: 1.5px solid #cbd5e1;
-    background: #ffffff;
-    color: var(--ink);
-    font-size: 1.25rem;
-    font-weight: 900;
-    padding: 12px 0;
-    border-radius: 12px;
-    box-shadow: 0 2px 0 #cbd5e1;
-  }
-  .k-btn:active { transform: translateY(2px); box-shadow: none; }
-  .keypad-actions {
+  /* 하단 플로팅 터치 숫자패드 */
+  .numpad-dock {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 10px 12px;
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
+    justify-content: center;
+    gap: 6px;
+    max-width: 96vw;
   }
-  .keypad-actions .k-btn { flex: 1; min-width: 110px; font-size: 0.95rem; padding: 11px 8px; }
-  .k-btn.del { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
-  .k-btn.check { background: var(--primary); color: #ffffff; border-color: var(--primary); }
-  .k-btn.retry { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
-  .k-btn.newset { background: #0f172a; color: #ffffff; border-color: #0f172a; }
-
-  .tb-feedback-banner {
-    margin-top: 14px;
-    padding: 14px;
-    border-radius: 14px;
-    text-align: center;
-    font-size: 1.05rem;
+  .np-key {
+    min-width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 1.15rem;
     font-weight: 900;
+    padding: 0 10px;
   }
-  .tb-feedback-banner.perfect {
-    background: linear-gradient(135deg, #4f46e5, #059669);
-    color: #ffffff;
-  }
-  .tb-feedback-banner.encourage {
-    background: #fffbeb;
-    border: 2px solid #f59e0b;
-    color: #92400e;
+  .np-key:active { transform: scale(0.93); }
+  .np-key.del { background: #fee2e2; color: #b91c1c; font-size: 0.9rem; }
+  .np-key.next { background: var(--blue); color: #fff; font-size: 0.9rem; }
+
+  .reward-banner {
+    background: linear-gradient(135deg, #2563eb, #059669);
+    color: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 900;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
   }
 
   /* 토스트 알림 */
   .toast {
     position: fixed;
-    bottom: 24px;
+    top: 18px;
     left: 50%;
-    transform: translateX(-50%) translateY(20px);
+    transform: translateX(-50%) translateY(-20px);
     background: #0f172a;
-    color: #ffffff;
+    color: #fff;
     padding: 10px 20px;
     border-radius: 999px;
     font-size: 0.86rem;
-    font-weight: 700;
+    font-weight: 800;
     opacity: 0;
     pointer-events: none;
     transition: all 0.22s ease;
     z-index: 100;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* ==========================================================================
-   * 7. A4 세로 인쇄 전용 규칙 (여백 및 페이지 넘침 완벽 방지)
-   * ========================================================================== */
+  /* ================= 7. A4 인쇄 전용 규칙 ================= */
   @media print {
-    @page {
-      size: A4 portrait;
-      margin: 9mm;
-    }
-    html, body {
-      background: #ffffff !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    .control-bar, .tablet-panel, .toast, .no-print {
-      display: none !important;
-    }
-    .main-container {
-      max-width: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    .sheets-container {
-      display: block !important;
-      gap: 0 !important;
-    }
-    .a4-sheet {
+    @page { size: A4 portrait; margin: 8mm; }
+    html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    .no-print { display: none !important; }
+    .app-shell { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+    .pages-container { display: block !important; gap: 0 !important; }
+    .worksheet-page {
       width: 100% !important;
-      min-height: 276mm !important;
-      max-height: 278mm !important;
+      height: 280mm !important;
+      min-height: 280mm !important;
+      max-height: 280mm !important;
       margin: 0 !important;
-      padding: 2mm 2mm !important;
+      padding: 2mm 3mm !important;
       box-shadow: none !important;
       border-radius: 0 !important;
       page-break-after: always;
       break-after: page;
-      overflow: hidden;
+      overflow: hidden !important;
     }
-    .a4-sheet:last-child {
+    .worksheet-page:last-child {
       page-break-after: auto !important;
       break-after: auto !important;
     }
   }
 </style>
 </head>
-<body>
+<body class="color-mode">
 
-  <!-- ================= 상단 고정 컨트롤 패널 ================= -->
-  <header class="control-bar no-print">
-    <div class="cb-inner">
-      <div class="cb-top">
-        <div class="app-title-wrap">
-          <h1 class="app-title">🪜 기초 수학 징검다리 무한 학습지 생성기</h1>
-          <span class="ver-badge">완전판 v4.0 · 1~12단계</span>
-        </div>
-
-        <div class="mode-switch" id="mode-switch">
-          <button type="button" class="mode-btn active" data-mode="print">🖨️ A4 학습지 인쇄 모드</button>
-          <button type="button" class="mode-btn" data-mode="tablet">📱 태블릿 직접 풀이 모드</button>
-        </div>
-
-        <div class="meta-inputs">
-          <input type="text" id="inp-school" class="txt-input school" value="가덕초등학교 2학년 1반" placeholder="학교/학년/반">
-          <input type="text" id="inp-student" class="txt-input student" placeholder="이름 입력 (선택)">
-        </div>
+<div class="app-shell">
+  <!-- ================= 교사용 컨트롤 패널 ================= -->
+  <header class="control-panel no-print">
+    <div class="cp-top">
+      <div>
+        <h1 class="brand-title">🪜 기초 수학 징검다리 학습지 <span style="font-size:0.78rem;background:#eff6ff;color:#2563eb;padding:2px 8px;border-radius:999px;">v4.1</span></h1>
+        <p class="brand-sub">1~12단계 완전판 · 교과서형 모으기·가르기 표 &amp; A4 꽉 찬 인쇄</p>
       </div>
-
-      <!-- 4개 영역 12단계 선택기 -->
-      <div class="stage-groups" id="stage-groups"></div>
-
-      <!-- 세부 유형 선택 (해당 단계일 때만 표시) -->
-      <div class="options-row" id="subtype-row" style="display:none; margin-bottom:6px; padding-top:6px;">
-        <span class="opt-label">세부 유형</span>
-        <div class="opt-group" id="subtype-btns"></div>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-mode="print">🖨️ A4 학습지 인쇄</button>
+        <button type="button" class="mode-btn" data-mode="tablet">📱 태블릿 직접 풀이</button>
       </div>
+    </div>
 
-      <!-- 힌트 / 문제 수 / 출력 분량 / 컬러 / 정답지 / 실행 버튼 -->
-      <div class="options-row">
-        <div class="opt-group">
-          <span class="opt-label">힌트</span>
-          <div class="opt-group" id="hint-btns"></div>
-        </div>
+    <!-- 4개 영역 12단계 선택기 -->
+    <div class="domains-grid" id="step-domains"></div>
 
-        <div class="opt-group">
-          <span class="opt-label">문제 수</span>
-          <div class="opt-group" id="count-btns"></div>
-        </div>
+    <!-- 동적 세부 유형 선택 -->
+    <div class="cp-row" id="sub-row" style="display:none;">
+      <span class="cp-label">세부 유형</span>
+      <div class="pill-group" id="sub-pills"></div>
+    </div>
 
-        <div class="opt-group" id="volume-wrap">
-          <span class="opt-label">출력 분량</span>
-          <select id="sel-volume" class="sel-box">
-            <option value="1">📄 1장 (현재 설정)</option>
-            <option value="master3">🎯 단계 마스터 3장 (많음 → 보통 → 없음)</option>
-            <option value="master5">📅 일주일 마스터 5장 (많음2 → 보통2 → 없음1)</option>
-            <option value="repeat5">🔁 같은 레벨 5장 반복 인쇄</option>
-          </select>
-        </div>
+    <!-- 힌트 수준 & 문제 수 -->
+    <div class="cp-row">
+      <span class="cp-label">힌트 수준</span>
+      <div class="pill-group" id="hint-pills"></div>
+      <span id="hint-auto-note" class="hint-auto-note" style="display:none;">마스터 세트 선택 중 (도움 단계 자동 구성)</span>
 
-        <label class="chk-label">
-          <input type="checkbox" id="chk-color" checked> 🎨 컬러 강조 인쇄 (파랑 + / 빨강 −)
-        </label>
+      <span class="cp-label" style="margin-left:8px;">문제 수</span>
+      <div class="pill-group" id="count-pills"></div>
+    </div>
 
-        <label class="chk-label" id="anskey-wrap">
-          <input type="checkbox" id="chk-anskey"> 교사용 정답지 마지막 장 포함
-        </label>
+    <!-- 출력 분량 & 학교/이름 -->
+    <div class="cp-row">
+      <span class="cp-label">출력 분량</span>
+      <select id="sel-volume" class="cp-select">
+        <option value="single">📄 1장 (오늘 치)</option>
+        <option value="master3">🎯 단계 마스터 3장 (많음 → 보통 → 없음)</option>
+        <option value="week5">📅 일주일 마스터 5장 (많음2 → 보통2 → 없음1)</option>
+        <option value="repeat5">🔁 같은 레벨 5장 반복 인쇄</option>
+      </select>
 
-        <div class="action-btns">
-          <button type="button" id="btn-gen" class="btn-act btn-gen">🎲 새 문제 생성</button>
-          <button type="button" id="btn-print" class="btn-act btn-print">🖨️ A4 인쇄 / PDF 저장</button>
-        </div>
+      <input type="text" id="inp-school" class="cp-input" style="width:170px;" value="가덕초등학교 2학년 1반" placeholder="학교/학년/반">
+      <input type="text" id="inp-student" class="cp-input" style="width:105px;" placeholder="학생 이름 (선택)">
+    </div>
+
+    <!-- 옵션 체크박스 & 실행 버튼 -->
+    <div class="cp-row">
+      <label class="cp-check"><input type="checkbox" id="chk-color" checked> 🎨 컬러 강조 인쇄 (추천)</label>
+      <label class="cp-check"><input type="checkbox" id="chk-ans"> 📋 교사용 정답지 마지막 장 포함</label>
+      <div class="cp-actions">
+        <button type="button" id="btn-regen" class="btn-action btn-refresh">🔄 새 문제 뽑기</button>
+        <button type="button" id="btn-print" class="btn-action btn-print">🖨️ A4 인쇄 / PDF 저장</button>
       </div>
     </div>
   </header>
 
-  <!-- ================= 메인 영역 ================= -->
-  <main class="main-container">
-    <!-- A4 인쇄용 시트 컨테이너 -->
-    <div id="sheets-container" class="sheets-container"></div>
+  <!-- ================= 인쇄용 A4 시트 영역 ================= -->
+  <main id="print-area" class="pages-container"></main>
 
-    <!-- 태블릿 직접 풀이 모드 -->
-    <section id="tablet-panel" class="tablet-panel no-print"></section>
-  </main>
+  <!-- ================= 태블릿 직접 풀이 영역 ================= -->
+  <section id="tablet-area" class="tablet-shell no-print" style="display:none;"></section>
+</div>
 
-  <!-- 토스트 알림 -->
-  <div id="toast" class="toast no-print"></div>
+<div id="toast" class="toast no-print"></div>
 
 <script>
 (function() {
   'use strict';
 
-  /* ==========================================================================
-   * 1. 커리큘럼 메타데이터 (4개 영역 · 12단계 · 세부 유형)
-   * ========================================================================== */
-  const STAGE_GROUPS = [
-    {
-      title: 'A. 수 감각 · 기호',
-      stages: [
-        { id: 1, name: '1단계: +1로 배우는 1 큰 수' },
-        { id: 2, name: '2단계: −1로 배우는 1 작은 수' },
-        { id: 3, name: '3단계: + vs − 기호 브레이크' }
-      ]
-    },
-    {
-      title: 'B. 모으기 · 가르기 · 한 자리',
-      stages: [
-        { id: 4, name: '4단계: 두 수 모으기 · 가르기' },
-        { id: 5, name: '5단계: 한 자리 덧셈·뺄셈' },
-        { id: 6, name: '6단계: 덧셈·뺄셈 □ 찾기' }
-      ]
-    },
-    {
-      title: 'C. 10의 구조 · 세 수 계산',
-      stages: [
-        { id: 7, name: '7단계: 10 만들기 · 10 가르기' },
-        { id: 8, name: '8단계: 10에서 빼기 (10 − □)' },
-        { id: 9, name: '9단계: 세 수의 덧셈·뺄셈' }
-      ]
-    },
-    {
-      title: 'D. 받아올림 · 내림 · 두 자리',
-      stages: [
-        { id: 10, name: '10단계: 받아올림 덧셈 (11~18)' },
-        { id: 11, name: '11단계: 받아내림 뺄셈 (십몇−몇)' },
-        { id: 12, name: '12단계: 두 자리 덧셈·뺄셈' }
-      ]
-    }
+  /* ================= 1. 12단계 메타데이터 정의 ================= */
+  const DOMAINS = [
+    { id: 'd1', name: '영역 1 · 수 감각·기호', steps: [1, 2, 3] },
+    { id: 'd2', name: '영역 2 · 모으기·가르기·한 자리', steps: [4, 5, 6] },
+    { id: 'd3', name: '영역 3 · 10의 구조·세 수', steps: [7, 8, 9] },
+    { id: 'd4', name: '영역 4 · 받아올림·내림·두 자리', steps: [10, 11, 12] }
   ];
 
-  const SUBTYPES = {
-    3: [
-      { id: 'pm1', label: '±1 집중' },
-      { id: 'pm13', label: '±1~3 혼합' }
-    ],
-    4: [
-      { id: 'gather', label: '모으기' },
-      { id: 'split', label: '가르기' },
-      { id: 'mix', label: '모으기·가르기 혼합' }
-    ],
-    5: [
-      { id: 'add_h', label: '덧셈 가로' },
-      { id: 'sub_h', label: '뺄셈 가로' },
-      { id: 'mix_h', label: '혼합 가로' },
-      { id: 'add_v', label: '덧셈 세로' },
-      { id: 'sub_v', label: '뺄셈 세로' },
-      { id: 'mix_v', label: '혼합 세로' }
-    ],
-    6: [
-      { id: 'add', label: '덧셈 □ 찾기' },
-      { id: 'sub', label: '뺄셈 □ 찾기' },
-      { id: 'mix', label: '혼합' }
-    ],
-    7: [
-      { id: 'eq10', label: '10이 되는 더하기 (a + □ = 10)' },
-      { id: 'bond10', label: '10 모으기·가르기' },
-      { id: 'mix', label: '혼합' }
-    ],
-    9: [
-      { id: 'pair10', label: '🌟 10 짝꿍 세 수 덧셈' },
-      { id: 'under10', label: '10 이하 세 수 덧셈' },
-      { id: 'sub3', label: '세 수 뺄셈' },
-      { id: 'mix3', label: '세 수 덧셈·뺄셈 혼합' }
-    ],
-    10: [
-      { id: 'carry_h', label: '받아올림 가로형' },
-      { id: 'carry_v', label: '받아올림 세로형' },
-      { id: 'tenplus', label: '10 + 한 자리 수 (기초)' }
-    ],
-    11: [
-      { id: 'borrow_h', label: '받아내림 가로형' },
-      { id: 'borrow_v', label: '받아내림 세로형' }
-    ],
-    12: [
-      { id: '2d_1d_v', label: '몇십몇 ± 몇 (세로)' },
-      { id: '2d_1d_h', label: '몇십몇 ± 몇 (가로)' },
-      { id: 'tens_vh', label: '몇십 ± 몇십 (세로/가로)' },
-      { id: 'tens_plus_1d', label: '몇십 + 몇' },
-      { id: '2d_2d_v', label: '몇십몇 ± 몇십몇 (세로)' },
-      { id: '2d_2d_h', label: '몇십몇 ± 몇십몇 (가로)' }
-    ]
-  };
-
-  const STAGE_INFO = {
+  const STEPS = {
     1: {
-      title: '+1로 배우는 1 큰 수',
+      name: '+1 (1 큰 수)', title: '+1로 배우는 1 큰 수',
       guides: {
-        high: '번호 동그라미에 파란 +1 동그라미를 더해 모두 몇 개인지 세어 써 보세요.',
-        medium: '파란 [ + ] 더하기를 확인하고, 미니 기차에서 오른쪽 화살표(➡) 수를 써 보세요.',
+        high: '번호가 적힌 동그라미 뒤에 파란 +1을 더해 세어 보고, 1 큰 수를 써 보세요.',
+        medium: '파란 [ + ] 더하기를 확인하고, 미니 숫자 기차에서 오른쪽 화살표(➡) 수를 써 보세요.',
         none: '주어진 수보다 1 큰 수(+1)를 빈칸에 써 보세요.'
       }
     },
     2: {
-      title: '−1로 배우는 1 작은 수',
+      name: '−1 (1 작은 수)', title: '−1로 배우는 1 작은 수',
       guides: {
-        high: '전체 동그라미 개수를 먼저 확인하고, 빨간 빗금(╱) 친 마지막 1개만 빼고 남은 수를 써 보세요.',
-        medium: '빨간 [ − ] 빼기를 확인하고, 미니 기차에서 왼쪽 화살표(⬅) 바로 앞 수를 써 보세요.',
-        none: '주어진 수보다 1 작은 수(−1)를 빈칸에 써 보세요.'
+        high: '모두 몇 개인지 번호를 보며 확인하고, 빨간 빗금(╱)이 쳐진 마지막 1개만 지운 남은 수를 써 보세요.',
+        medium: '빨간 [ − ] 빼기를 확인하고, 카드 안 미니 기차에서 왼쪽 화살표(⬅) 바로 앞 수를 써 보세요.',
+        none: '빨간 빼기(−) 기호에 주의하며 주어진 수보다 1 작은 수를 써 보세요.'
       }
     },
     3: {
-      title: '+ vs − 기호 브레이크 (덧셈·뺄셈 구별)',
+      name: '+ vs − 기호 브레이크', title: '+ vs − 기호 브레이크 (덧셈·뺄셈 구별)',
       guides: {
-        high: '파랑(+)은 오른쪽(➡)으로 커지고, 빨강(−)은 왼쪽(⬅)으로 작아져요! 기호를 보고 써 보세요.',
-        medium: '먼저 위의 파랑 [+ 커짐 ➡] 또는 빨강 [− 작아짐 ⬅]에 동그라미 친 뒤 답을 써 보세요!',
-        none: '파랑(+)인지 빨강(−)인지 기호를 꼭 확인한 뒤 알맞은 수를 써 보세요.'
+        high: '파랑(+)이면 커져요(➡), 빨강(−)이면 작아져요(⬅)! 기호와 화살표를 보고 써 보세요.',
+        medium: '1단계: 먼저 위의 [○ + 커짐 ➡] 또는 [○ − 작아짐 ⬅]에 동그라미 친 뒤 알맞은 수를 써 보세요!',
+        none: '파랑(+)인지 빨강(−)인지 기호를 눈으로 먼저 확인한 뒤 계산해 보세요.'
       }
     },
     4: {
-      title: '두 수 모으기 · 가르기 (9 이하)',
+      name: '두 수 모으기·가르기', title: '두 수 모으기 · 가르기 (9 이하)',
+      subtypes: [
+        { id: 'gather', label: '두 수 모으기' },
+        { id: 'split', label: '두 수 가르기' },
+        { id: 'mix', label: '모으기·가르기 혼합' }
+      ],
       guides: {
-        high: '동그라미 묶음과 아래 식 힌트를 보며 빈칸에 알맞은 수를 써 보세요.',
-        medium: '작은 식 힌트(+ 또는 −)를 참고하여 모으기·가르기 빈칸을 채워 보세요.',
-        none: '두 수를 모으거나 갈라서 빈칸에 알맞은 수를 써 보세요.'
+        high: '위의 두 수를 아래로 모으거나(모으기), 위의 수를 아래 두 수로 갈라(가르기) 빈칸에 써 보세요.',
+        medium: '화살표 방향을 보며 위에 적힌 두 수를 아래로 모으거나, 위의 수를 두 수로 갈라 써 보세요.',
+        none: '위에 적힌 두 수를 모아 아래에 쓰거나, 위의 수를 두 수로 갈라 빈칸에 써 보세요.'
       }
     },
     5: {
-      title: '한 자리 수 덧셈 · 뺄셈',
+      name: '한 자리 덧셈·뺄셈', title: '한 자리 수 덧셈 · 뺄셈',
+      subtypes: [
+        { id: 'add_h', label: '덧셈 (가로)' },
+        { id: 'sub_h', label: '뺄셈 (가로)' },
+        { id: 'add_v', label: '덧셈 (세로)' },
+        { id: 'sub_v', label: '뺄셈 (세로)' },
+        { id: 'mix', label: '덧셈·뺄셈 혼합' }
+      ],
       guides: {
-        high: '덧셈은 두 색 동그라미를 합쳐 세고, 뺄셈은 빗금(╱) 친 개수를 빼고 남은 수를 세어 써 보세요.',
-        medium: '기호 색깔(파랑 +, 빨강 −)과 자릿값 줄에 주의하며 계산해 보세요.',
+        high: '덧셈은 두 색 점을 모두 세고, 뺄셈은 뒤에서 빨간 빗금 친 개수를 빼고 남은 수를 세어 보세요.',
+        medium: '파랑(+)과 빨강(−) 기호에 주의하며 차근차근 계산해 보세요.',
         none: '한 자리 수 덧셈과 뺄셈을 정확하게 계산해 보세요.'
       }
     },
     6: {
-      title: '덧셈 · 뺄셈 □ 안의 수 찾기',
+      name: '□ 안의 수 찾기', title: '덧셈·뺄셈에서 □ 안의 수 찾기',
+      subtypes: [
+        { id: 'add', label: '덧셈 □ 찾기' },
+        { id: 'sub', label: '뺄셈 □ 찾기' },
+        { id: 'mix', label: '혼합' }
+      ],
       guides: {
-        high: '전체 동그라미에서 점선 또는 빗금 친 동그라미가 몇 개인지 세어 □ 안에 써 보세요.',
-        medium: '오른쪽 모으기·가르기 힌트를 보며 □ 안에 들어갈 수를 찾아보세요.',
-        none: '식이 맞도록 □ 안에 알맞은 수를 써 넣어 보세요.'
+        high: '점 그림에서 점선 동그라미(또는 빗금 친 개수)가 몇 개인지 세어 □ 안에 써 보세요.',
+        medium: '옆의 모으기·가르기 그림을 보며 □ 안에 들어갈 알맞은 수를 찾아 써 보세요.',
+        none: '식이 맞도록 □ 안에 알맞은 수를 써 보세요.'
       }
     },
     7: {
-      title: '10 만들기 · 10 가르기',
+      name: '10 만들기·10 가르기', title: '10 만들기 · 10 가르기',
+      subtypes: [
+        { id: 'gather10', label: '10 모으기 (표)' },
+        { id: 'split10', label: '10 가르기 (표)' },
+        { id: 'eq', label: '10이 되는 더하기 (식)' }
+      ],
       guides: {
-        high: '10칸 상자(텐프레임)에서 비어 있는 점선 칸이 몇 개인지 세어 10을 만들어 보세요.',
-        medium: '10칸 상자에 점을 직접 그려 넣으며 10이 되도록 빈칸을 채워 보세요.',
-        none: '합이 10이 되도록 빈칸에 알맞은 수를 써 보세요.'
+        high: '10칸 상자(텐프레임)에서 비어 있는 점선 동그라미 개수를 세어 10을 만들어 보세요.',
+        medium: '10칸 상자에서 빈칸이 몇 칸인지 세어 10을 만들어 보세요.',
+        none: '10이 되도록 빈칸에 알맞은 수를 써 보세요.'
       }
     },
     8: {
-      title: '10에서 빼기 (10 − □)',
+      name: '10에서 빼기 (10−□)', title: '10에서 빼기 (10 − □)',
       guides: {
-        high: '10칸 상자(모두 10개)에서 빨간 빗금(╱) 친 개수를 빼고 남은 동그라미를 세어 써 보세요.',
-        medium: '10칸 상자를 떠올리며 10에서 빼는 수만큼 지우고 남은 수를 써 보세요.',
-        none: '10에서 빼기를 정확하게 계산해 보세요.'
+        high: '10칸 상자에서 빨간 빗금(╱)을 친 개수를 빼고, 남아 있는 동그라미를 세어 써 보세요.',
+        medium: '10칸 상자에서 빼는 수만큼 지운다고 생각하며 남은 수를 써 보세요.',
+        none: '10에서 주어진 수를 뺀 값을 빈칸에 써 보세요.'
       }
     },
     9: {
-      title: '세 수의 덧셈 · 뺄셈',
+      name: '세 수의 덧셈·뺄셈', title: '세 수의 덧셈 · 뺄셈',
+      subtypes: [
+        { id: 'pair10', label: '10 짝꿍 세 수 덧셈' },
+        { id: 'add_u10', label: '10 이하 세 수 덧셈' },
+        { id: 'sub', label: '세 수 뺄셈' },
+        { id: 'mix', label: '덧셈·뺄셈 혼합' }
+      ],
       guides: {
-        high: '연결선(아치)으로 묶인 두 수를 먼저 계산한 값에 남은 수를 이어서 계산해 보세요.',
-        medium: '연결선 아래 빈칸에 먼저 계산한 수를 쓰고, 최종 답을 구해 보세요.',
-        none: '10이 되는 두 수나 앞의 두 수를 먼저 계산하여 세 수의 계산을 해 보세요.'
+        high: '아래 연결선(아치)으로 묶인 두 수를 먼저 계산한 뒤, 남은 수와 계산해 보세요.',
+        medium: '연결선을 따라 두 수를 먼저 계산하고 최종 답을 빈칸에 써 보세요.',
+        none: '차례대로 또는 10이 되는 짝꿍을 먼저 찾아 계산해 보세요.'
       }
     },
     10: {
-      title: '받아올림 덧셈 (합 11~18)',
+      name: '받아올림 덧셈 (합 11~18)', title: '받아올림이 있는 덧셈 (합 11~18)',
+      subtypes: [
+        { id: 'h', label: '가로형 (몇+몇)' },
+        { id: 'v', label: '세로형 (몇+몇)' },
+        { id: 'tenplus', label: '10 + 몇 (기초)' }
+      ],
       guides: {
-        high: '쌍둥이 10칸 상자에서 첫 번째 10을 채우고, 두 번째 상자의 낱개를 세어 10 + □를 써 보세요.',
-        medium: '뒤의 수를 갈라 앞의 수와 10을 만든 뒤, 남은 수를 더해 보세요.',
-        none: '받아올림에 주의하며 덧셈의 합을 빈칸에 써 보세요.'
+        high: '쌍둥이 10칸 상자에서 첫 번째 10칸을 채우고, 두 번째 상자의 낱개를 세어 10 + □를 써 보세요.',
+        medium: '뒤의 수를 갈라서 먼저 10을 만든 뒤, 남은 수를 더해 보세요.',
+        none: '받아올림에 주의하며 두 수의 합을 빈칸에 써 보세요.'
       }
     },
     11: {
-      title: '받아내림 뺄셈 (십몇 − 몇)',
+      name: '받아내림 뺄셈 (십몇−몇)', title: '받아내림이 있는 뺄셈 (십몇 − 몇)',
+      subtypes: [
+        { id: 'h', label: '가로형' },
+        { id: 'v', label: '세로형' }
+      ],
       guides: {
-        high: '10칸 상자(10개)에서 먼저 빗금(╱) 쳐서 빼고, 남은 개수와 옆의 낱개를 합쳐 써 보세요.',
-        medium: '십몇을 10과 낱개로 가른 뒤, 10에서 먼저 빼고 남은 수와 낱개를 더해 보세요.',
-        none: '받아내림에 주의하며 뺄셈을 정확하게 계산해 보세요.'
+        high: '10칸 상자에서 빼는 수만큼 빨간 빗금을 치고, 남은 수와 옆의 낱개를 더해 보세요.',
+        medium: '십몇을 10과 낱개로 갈라서, 10에서 먼저 뺀 뒤 낱개를 더해 보세요.',
+        none: '받아내림에 주의하며 뺄셈의 결과를 빈칸에 써 보세요.'
       }
     },
     12: {
-      title: '두 자리 수 덧셈 · 뺄셈 (받아올림·내림 없음)',
+      name: '두 자리 수 덧셈·뺄셈', title: '두 자리 수 덧셈 · 뺄셈 (받아올림·내림 없음)',
+      subtypes: [
+        { id: 'ab_c_v', label: '몇십몇 ± 몇 (세로)' },
+        { id: 'a0_b0', label: '몇십 ± 몇십' },
+        { id: 'ab_cd_v', label: '몇십몇 ± 몇십몇 (세로)' },
+        { id: 'mix_h', label: '가로형 혼합' }
+      ],
       guides: {
-        high: '초록 십 모형(10)끼리, 파랑 일 모형(1)끼리 따로 계산해 자리에 맞게 써 보세요.',
-        medium: '초록색 십의 자리와 파란색 일의 자리를 나누어 차례대로 계산해 보세요.',
-        none: '자릿값을 맞추어 두 자리 수 덧셈과 뺄셈을 계산해 보세요.'
+        high: '초록 십 모형은 십의 자리끼리, 파랑 일 모형은 일의 자리끼리 계산해 보세요.',
+        medium: '초록(십의 자리)과 파랑(일의 자리) 줄을 맞춰 차례대로 계산해 보세요.',
+        none: '자릿값을 잘 맞추어 두 자리 수 덧셈과 뺄셈을 계산해 보세요.'
       }
     }
   };
 
-  /* ==========================================================================
-   * 2. 앱 전역 상태
-   * ========================================================================== */
+  /* ================= 2. 전역 상태 ================= */
   const state = {
-    mode: 'print',       // 'print' | 'tablet'
+    mode: 'print',
     school: '가덕초등학교 2학년 1반',
     student: '',
-    stage: 2,            // 1..12
-    subtypes: {
-      3: 'pm1', 4: 'mix', 5: 'mix_h', 6: 'mix', 7: 'mix',
-      9: 'pair10', 10: 'carry_h', 11: 'borrow_h', 12: '2d_1d_v'
-    },
-    hint: 'high',        // 'high' | 'medium' | 'none'
-    count: 12,           // 8 | 12 | 16 | 20
-    volume: '1',         // '1' | 'master3' | 'master5' | 'repeat5'
+    step: 2,
+    subType: '',
+    hint: 'high',
+    count: 12,
+    volume: 'single',
     colorMode: true,
-    ansKey: false,
-
-    // 생성된 페이지 배열: [{ titleTag, hint, problems: [...] }]
+    showAnswerKey: false,
     pages: [],
-
-    // 태블릿 풀이 상태
-    tb: {
+    tablet: {
+      pageIdx: 0,
       inputs: {},
-      selected: 0,
-      checked: false,
       unlocked: {},
-      retryOnly: false,
-      wrongIndices: new Set()
+      checked: false,
+      activeKey: null,
+      showNumpad: true
     }
   };
 
-  /* ==========================================================================
-   * 3. 유틸리티
-   * ========================================================================== */
+  /* ================= 3. 유틸리티 ================= */
   function shuffle(arr) {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {
@@ -1410,16 +1179,6 @@
     return a;
   }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-
-  function fillPool(pool, count) {
-    let out = [];
-    while (out.length < count) {
-      out = out.concat(shuffle(pool));
-    }
-    return out.slice(0, count);
-  }
-
   function showToast(msg) {
     const el = document.getElementById('toast');
     el.textContent = msg;
@@ -1427,1199 +1186,1086 @@
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
+  function getHintLabel(h) {
+    return h === 'high' ? '도움 많음' : (h === 'medium' ? '도움 보통' : '도움 없음');
+  }
 
-  /* ==========================================================================
-   * 4. 1~12단계 문제 생성 엔진
-   * ========================================================================== */
-  function generateProblems(stage, sub, count) {
-    if (stage === 1) {
-      const pool = [1,2,3,4,5,6,7,8,9].map(a => ({ st: 1, a, ans: a + 1 }));
+  /* ================= 4. 1~12단계 문제 생성 엔진 ================= */
+  function fillPool(pool, count) {
+    let res = [];
+    while (res.length < count) {
+      res = res.concat(shuffle(pool));
+    }
+    return res.slice(0, count);
+  }
+
+  function generateProblems(step, subType, count) {
+    if (step === 1) {
+      const pool = [1,2,3,4,5,6,7,8,9].map(a => ({ step: 1, a, ans: a + 1 }));
       return fillPool(pool, count);
     }
-
-    if (stage === 2) {
-      const pool = [2,3,4,5,6,7,8,9,10].map(a => ({ st: 2, a, ans: a - 1 }));
+    if (step === 2) {
+      const pool = [2,3,4,5,6,7,8,9,10].map(a => ({ step: 2, a, ans: a - 1 }));
       return fillPool(pool, count);
     }
-
-    if (stage === 3) {
+    if (step === 3) {
+      const bases = fillPool([2,3,4,5,6,7,8,9], Math.ceil(count / 2));
       const res = [];
-      for (let i = 0; i < count; i += 2) {
-        const b = sub === 'pm1' ? 1 : randInt(1, 3);
-        const a = randInt(Math.max(2, b + 1), 10 - b);
-        const p1 = { st: 3, op: '+', a, b, ans: a + b };
-        const p2 = { st: 3, op: '-', a, b, ans: a - b };
-        if (Math.random() < 0.5) res.push(p1, p2);
-        else res.push(p2, p1);
-      }
+      bases.forEach(a => {
+        const p1 = { step: 3, op: '+', a, ans: a + 1 };
+        const p2 = { step: 3, op: '-', a, ans: a - 1 };
+        if (Math.random() < 0.5) res.push(p1, p2); else res.push(p2, p1);
+      });
       return res.slice(0, count);
     }
-
-    if (stage === 4) {
+    if (step === 4) {
       const pool = [];
       for (let total = 3; total <= 9; total++) {
-        for (let p1 = 1; p1 < total; p1++) {
-          const p2 = total - p1;
-          if (sub === 'gather' || sub === 'mix') {
-            pool.push({ st: 4, kind: 'gather', total, p1, p2, blank: 'top', ans: total });
-          }
-          if (sub === 'split' || sub === 'mix') {
-            const bSide = Math.random() < 0.5 ? 'left' : 'right';
-            pool.push({ st: 4, kind: 'split', total, p1, p2, blank: bSide, ans: bSide === 'left' ? p1 : p2 });
+        for (let a = 1; a < total; a++) {
+          const b = total - a;
+          const kind = subType === 'mix' ? (Math.random() < 0.5 ? 'gather' : 'split') : (subType || 'gather');
+          if (kind === 'gather') {
+            pool.push({ step: 4, kind: 'gather', a, b, total, ans: total });
+          } else {
+            const hideLeft = Math.random() < 0.5;
+            pool.push({ step: 4, kind: 'split', a, b, total, hideLeft, ans: hideLeft ? a : b });
           }
         }
       }
       return fillPool(pool, count);
     }
+    if (step === 5) {
+      const st = subType || 'add_h';
+      const addPool = [];
+      for (let a = 1; a <= 8; a++) for (let b = 1; b <= 9 - a; b++) addPool.push({ a, b, op: '+', ans: a + b });
+      const subPool = [];
+      for (let a = 2; a <= 9; a++) for (let b = 1; b < a; b++) subPool.push({ a, b, op: '-', ans: a - b });
 
-    if (stage === 5) {
-      const isVert = sub.endsWith('_v');
-      const opType = sub.split('_')[0]; // add | sub | mix
+      let raw = [];
+      if (st === 'add_h') raw = fillPool(addPool, count).map(x => ({ step: 5, ...x, vert: false }));
+      else if (st === 'sub_h') raw = fillPool(subPool, count).map(x => ({ step: 5, ...x, vert: false }));
+      else if (st === 'add_v') raw = fillPool(addPool, count).map(x => ({ step: 5, ...x, vert: true }));
+      else if (st === 'sub_v') raw = fillPool(subPool, count).map(x => ({ step: 5, ...x, vert: true }));
+      else {
+        const half = Math.ceil(count / 2);
+        raw = shuffle([
+          ...fillPool(addPool, half).map(x => ({ step: 5, ...x, vert: false })),
+          ...fillPool(subPool, count - half).map(x => ({ step: 5, ...x, vert: false }))
+        ]);
+      }
+      return raw;
+    }
+    if (step === 6) {
+      const st = subType || 'add';
+      const addPool = [];
+      for (let c = 4; c <= 9; c++) {
+        for (let a = 1; a < c; a++) {
+          const leftBlank = Math.random() < 0.4;
+          addPool.push({ step: 6, op: '+', a, b: c - a, c, leftBlank, ans: leftBlank ? a : (c - a) });
+        }
+      }
+      const subPool = [];
+      for (let a = 4; a <= 9; a++) {
+        for (let b = 1; b < a; b++) {
+          const leftBlank = Math.random() < 0.35;
+          subPool.push({ step: 6, op: '-', a, b, c: a - b, leftBlank, ans: leftBlank ? a : b });
+        }
+      }
+      if (st === 'add') return fillPool(addPool, count);
+      if (st === 'sub') return fillPool(subPool, count);
+      const half = Math.ceil(count / 2);
+      return shuffle([...fillPool(addPool, half), ...fillPool(subPool, count - half)]);
+    }
+    if (step === 7) {
+      const st = subType || 'gather10';
+      const pool = [1,2,3,4,5,6,7,8,9].map(a => {
+        const hideLeft = Math.random() < 0.4;
+        return { step: 7, kind: st, a, ans: 10 - a, leftBlank: hideLeft };
+      });
+      return fillPool(pool, count);
+    }
+    if (step === 8) {
+      const pool = [1,2,3,4,5,6,7,8,9].map(b => ({ step: 8, a: 10, b, ans: 10 - b }));
+      return fillPool(pool, count);
+    }
+    if (step === 9) {
+      const st = subType || 'pair10';
       const pool = [];
-      if (opType === 'add' || opType === 'mix') {
-        for (let a = 1; a <= 8; a++) {
-          for (let b = 1; b <= 9 - a; b++) {
-            pool.push({ st: 5, op: '+', a, b, vert: isVert, ans: a + b });
-          }
-        }
-      }
-      if (opType === 'sub' || opType === 'mix') {
-        for (let a = 2; a <= 9; a++) {
-          for (let b = 1; b <= a; b++) {
-            pool.push({ st: 5, op: '-', a, b, vert: isVert, ans: a - b });
-          }
-        }
-      }
-      return fillPool(pool, count);
-    }
-
-    if (stage === 6) {
-      const pool = [];
-      if (sub === 'add' || sub === 'mix') {
-        for (let c = 4; c <= 9; c++) {
-          for (let a = 1; a < c; a++) {
-            pool.push({ st: 6, op: '+', a, c, ans: c - a, leftBlank: Math.random() < 0.3 });
-          }
-        }
-      }
-      if (sub === 'sub' || sub === 'mix') {
-        for (let a = 4; a <= 9; a++) {
-          for (let c = 1; c < a; c++) {
-            pool.push({ st: 6, op: '-', a, c, ans: a - c, leftBlank: false });
-          }
-        }
-      }
-      return fillPool(pool, count);
-    }
-
-    if (stage === 7) {
-      const pool = [];
-      for (let a = 1; a <= 9; a++) {
-        if (sub === 'eq10' || sub === 'mix') {
-          pool.push({ st: 7, kind: 'eq10', a, ans: 10 - a, leftBlank: a % 2 === 0 });
-        }
-        if (sub === 'bond10' || sub === 'mix') {
-          pool.push({ st: 7, kind: 'bond10', a, ans: 10 - a, leftBlank: a % 2 === 1 });
-        }
-      }
-      return fillPool(pool, count);
-    }
-
-    if (stage === 8) {
-      const pool = [1,2,3,4,5,6,7,8,9].map(a => ({ st: 8, a, ans: 10 - a }));
-      return fillPool(pool, count);
-    }
-
-    if (stage === 9) {
-      const pool = [];
-      if (sub === 'pair10') {
+      if (st === 'pair10') {
         for (let a = 1; a <= 9; a++) {
           const b = 10 - a;
-          for (let c = 1; c <= 8; c++) {
+          for (let c = 1; c <= 9; c++) {
             const pat = pick(['01', '12', '02']);
             let nums, i1, i2;
             if (pat === '01') { nums = [a, b, c]; i1 = 0; i2 = 1; }
             else if (pat === '12') { nums = [c, a, b]; i1 = 1; i2 = 2; }
             else { nums = [a, c, b]; i1 = 0; i2 = 2; }
-            pool.push({ st: 9, sub: 'pair10', nums, ops: ['+', '+'], i1, i2, mid: 10, rem: c, ans: 10 + c });
+            pool.push({ step: 9, sub: 'pair10', nums, ops: ['+', '+'], i1, i2, mid: 10, rem: c, ans: 10 + c });
           }
         }
-      } else if (sub === 'under10') {
+      } else if (st === 'add_u10') {
         for (let a = 1; a <= 6; a++) {
           for (let b = 1; b <= 7 - a; b++) {
             for (let c = 1; c <= 10 - a - b; c++) {
-              pool.push({ st: 9, sub: 'under10', nums: [a, b, c], ops: ['+', '+'], i1: 0, i2: 1, mid: a + b, rem: c, ans: a + b + c });
+              pool.push({ step: 9, sub: 'add_u10', nums: [a, b, c], ops: ['+', '+'], i1: 0, i2: 1, mid: a + b, rem: c, ans: a + b + c });
             }
           }
         }
-      } else if (sub === 'sub3') {
-        for (let a = 5; a <= 9; a++) {
+      } else if (st === 'sub') {
+        for (let a = 5; a <= 10; a++) {
           for (let b = 1; b < a - 1; b++) {
-            for (let c = 1; c <= a - b; c++) {
-              pool.push({ st: 9, sub: 'sub3', nums: [a, b, c], ops: ['-', '-'], i1: 0, i2: 1, mid: a - b, rem: c, ans: a - b - c });
+            for (let c = 1; c < a - b; c++) {
+              pool.push({ step: 9, sub: 'sub', nums: [a, b, c], ops: ['-', '-'], i1: 0, i2: 1, mid: a - b, rem: c, ans: a - b - c });
             }
           }
         }
       } else {
-        // mix3: + - or - +
-        for (let a = 2; a <= 8; a++) {
-          for (let b = 1; b <= 5; b++) {
-            if (a + b <= 10) {
-              for (let c = 1; c < a + b; c++) {
-                pool.push({ st: 9, sub: 'mix3', nums: [a, b, c], ops: ['+', '-'], i1: 0, i2: 1, mid: a + b, rem: c, ans: a + b - c });
-              }
+        for (let a = 3; a <= 8; a++) {
+          for (let b = 1; b <= 9 - a; b++) {
+            for (let c = 1; c < a + b; c++) {
+              pool.push({ step: 9, sub: 'mix', nums: [a, b, c], ops: ['+', '-'], i1: 0, i2: 1, mid: a + b, rem: c, ans: a + b - c });
             }
-            if (a - b >= 1) {
-              for (let c = 1; c <= 10 - (a - b); c++) {
-                pool.push({ st: 9, sub: 'mix3', nums: [a, b, c], ops: ['-', '+'], i1: 0, i2: 1, mid: a - b, rem: c, ans: a - b + c });
-              }
+          }
+        }
+        for (let a = 4; a <= 9; a++) {
+          for (let b = 1; b < a; b++) {
+            for (let c = 1; c <= 9 - (a - b); c++) {
+              pool.push({ step: 9, sub: 'mix', nums: [a, b, c], ops: ['-', '+'], i1: 0, i2: 1, mid: a - b, rem: c, ans: a - b + c });
             }
           }
         }
       }
       return fillPool(pool, count);
     }
-
-    if (stage === 10) {
-      if (sub === 'tenplus') {
-        const pool = [1,2,3,4,5,6,7,8,9].map(b => ({ st: 10, sub: 'tenplus', a: 10, b, ans: 10 + b }));
+    if (step === 10) {
+      const st = subType || 'h';
+      if (st === 'tenplus') {
+        const pool = [1,2,3,4,5,6,7,8,9].map(b => ({
+          step: 10, sub: 'tenplus', a: 10, b, need: 0, rem: b, vert: false, ans: 10 + b
+        }));
         return fillPool(pool, count);
       }
-      const isVert = sub === 'carry_v';
       const pool = [];
-      for (let a = 5; a <= 9; a++) {
+      for (let a = 2; a <= 9; a++) {
         for (let b = 11 - a; b <= 9; b++) {
-          pool.push({ st: 10, sub: isVert ? 'carry_v' : 'carry_h', a, b, need: 10 - a, rem: b - (10 - a), ans: a + b });
+          pool.push({ step: 10, sub: st, a, b, need: 10 - a, rem: b - (10 - a), vert: st === 'v', ans: a + b });
         }
       }
       return fillPool(pool, count);
     }
-
-    if (stage === 11) {
-      const isVert = sub === 'borrow_v';
+    if (step === 11) {
+      const st = subType || 'h';
       const pool = [];
       for (let a = 11; a <= 18; a++) {
         const ones = a - 10;
         for (let b = ones + 1; b <= 9; b++) {
-          pool.push({ st: 11, vert: isVert, a, ones, b, from10: 10 - b, ans: a - b });
+          pool.push({ step: 11, sub: st, a, ones, b, vert: st === 'v', ans: a - b });
         }
       }
       return fillPool(pool, count);
     }
-
-    // Stage 12: 두 자리 수 (받아올림·내림 없음)
-    const pool = [];
-    for (let t = 0; t < 80; t++) {
-      const isAdd = sub === 'tens_plus_1d' ? true : (Math.random() < 0.5);
-      let a, b, vert;
-      if (sub === '2d_1d_v' || sub === '2d_1d_h') {
-        vert = sub === '2d_1d_v';
-        const t1 = randInt(1, 8);
-        if (isAdd) {
-          const o1 = randInt(1, 7), o2 = randInt(1, 9 - o1);
-          a = t1 * 10 + o1; b = o2;
-        } else {
-          const o1 = randInt(2, 9), o2 = randInt(1, o1);
-          a = t1 * 10 + o1; b = o2;
+    if (step === 12) {
+      const st = subType || 'ab_c_v';
+      const pool = [];
+      if (st === 'ab_c_v' || st === 'mix_h') {
+        const vert = st === 'ab_c_v';
+        for (let t = 1; t <= 8; t++) {
+          for (let o = 1; o <= 7; o++) {
+            const b = pick([1,2,3,4,5,6,7,8].filter(x => o + x <= 9));
+            if (b) pool.push({ step: 12, op: '+', a: t * 10 + o, b, vert, ans: t * 10 + o + b });
+          }
+          for (let o = 2; o <= 9; o++) {
+            const b = pick([1,2,3,4,5,6,7,8].filter(x => o - x >= 0));
+            if (b) pool.push({ step: 12, op: '-', a: t * 10 + o, b, vert, ans: t * 10 + o - b });
+          }
         }
-      } else if (sub === 'tens_vh') {
-        vert = t % 2 === 0;
-        if (isAdd) {
-          const t1 = randInt(1, 7), t2 = randInt(1, 9 - t1);
-          a = t1 * 10; b = t2 * 10;
-        } else {
-          const t1 = randInt(2, 9), t2 = randInt(1, t1 - 1);
-          a = t1 * 10; b = t2 * 10;
+      } else if (st === 'a0_b0') {
+        for (let t1 = 1; t1 <= 8; t1++) {
+          for (let t2 = 1; t2 <= 9 - t1; t2++) {
+            pool.push({ step: 12, op: '+', a: t1 * 10, b: t2 * 10, vert: Math.random() < 0.5, ans: (t1 + t2) * 10 });
+          }
         }
-      } else if (sub === 'tens_plus_1d') {
-        vert = t % 2 === 0;
-        a = randInt(1, 9) * 10; b = randInt(1, 9);
+        for (let t1 = 2; t1 <= 9; t1++) {
+          for (let t2 = 1; t2 < t1; t2++) {
+            pool.push({ step: 12, op: '-', a: t1 * 10, b: t2 * 10, vert: Math.random() < 0.5, ans: (t1 - t2) * 10 });
+          }
+        }
       } else {
-        // 2d_2d_v or 2d_2d_h
-        vert = sub === '2d_2d_v';
-        if (isAdd) {
-          const t1 = randInt(1, 7), t2 = randInt(1, 9 - t1);
-          const o1 = randInt(1, 7), o2 = randInt(1, 9 - o1);
-          a = t1 * 10 + o1; b = t2 * 10 + o2;
-        } else {
-          const t1 = randInt(2, 9), t2 = randInt(1, t1 - 1);
-          const o1 = randInt(2, 9), o2 = randInt(1, o1);
-          a = t1 * 10 + o1; b = t2 * 10 + o2;
+        // ab_cd_v
+        for (let t1 = 1; t1 <= 7; t1++) {
+          for (let t2 = 1; t2 <= 9 - t1; t2++) {
+            const o1 = pick([1,2,3,4,5]);
+            const o2 = pick([1,2,3,4].filter(x => o1 + x <= 9));
+            pool.push({ step: 12, op: '+', a: t1 * 10 + o1, b: t2 * 10 + o2, vert: true, ans: (t1 + t2) * 10 + (o1 + o2) });
+          }
+        }
+        for (let t1 = 3; t1 <= 9; t1++) {
+          for (let t2 = 1; t2 < t1; t2++) {
+            const o1 = pick([3,4,5,6,7,8,9]);
+            const o2 = pick([1,2,3,4,5].filter(x => o1 - x >= 0));
+            pool.push({ step: 12, op: '-', a: t1 * 10 + o1, b: t2 * 10 + o2, vert: true, ans: (t1 - t2) * 10 + (o1 - o2) });
+          }
         }
       }
-      const op = isAdd ? '+' : '-';
-      pool.push({ st: 12, op, a, b, vert, ans: isAdd ? a + b : a - b });
+      return fillPool(pool, count);
     }
-    return fillPool(pool, count);
+    return [];
   }
 
   function buildAllPages() {
-    const st = state.stage;
-    const sub = state.subtypes[st] || '';
-    const cnt = state.count;
-    state.pages = [];
+    const stepMeta = STEPS[state.step];
+    if (stepMeta.subtypes && !stepMeta.subtypes.some(s => s.id === state.subType)) {
+      state.subType = stepMeta.subtypes[0].id;
+    } else if (!stepMeta.subtypes) {
+      state.subType = '';
+    }
 
-    if (state.mode === 'tablet' || state.volume === '1') {
-      state.pages.push({ tag: '', hint: state.hint, problems: generateProblems(st, sub, cnt) });
+    let specs = [];
+    if (state.volume === 'single') {
+      specs = [{ tag: getHintLabel(state.hint), hint: state.hint }];
     } else if (state.volume === 'master3') {
-      state.pages.push({ tag: '1/3단계 · 도움 많음', hint: 'high', problems: generateProblems(st, sub, cnt) });
-      state.pages.push({ tag: '2/3단계 · 도움 보통', hint: 'medium', problems: generateProblems(st, sub, cnt) });
-      state.pages.push({ tag: '3/3단계 · 실전 평가', hint: 'none', problems: generateProblems(st, sub, cnt) });
-    } else if (state.volume === 'master5') {
-      const seq = [
+      specs = [
+        { tag: '마스터 1/3 · 도움 많음', hint: 'high' },
+        { tag: '마스터 2/3 · 도움 보통', hint: 'medium' },
+        { tag: '마스터 3/3 · 도움 없음', hint: 'none' }
+      ];
+    } else if (state.volume === 'week5') {
+      specs = [
         { tag: 'Day 1 (월) · 도움 많음', hint: 'high' },
         { tag: 'Day 2 (화) · 도움 많음', hint: 'high' },
         { tag: 'Day 3 (수) · 도움 보통', hint: 'medium' },
         { tag: 'Day 4 (목) · 도움 보통', hint: 'medium' },
-        { tag: 'Day 5 (금) · 실전 평가', hint: 'none' }
+        { tag: 'Day 5 (금) · 도움 없음', hint: 'none' }
       ];
-      seq.forEach(item => state.pages.push({ tag: item.tag, hint: item.hint, problems: generateProblems(st, sub, cnt) }));
-    } else if (state.volume === 'repeat5') {
-      for (let i = 1; i <= 5; i++) {
-        state.pages.push({ tag: `반복 ${i}회차`, hint: state.hint, problems: generateProblems(st, sub, cnt) });
-      }
+    } else {
+      specs = [1,2,3,4,5].map(d => ({ tag: `반복 ${d}/5 · ${getHintLabel(state.hint)}`, hint: state.hint }));
     }
 
-    // 태블릿 상태 초기화
-    state.tb = {
-      inputs: {},
-      selected: 0,
-      checked: false,
-      unlocked: {},
-      retryOnly: false,
-      wrongIndices: new Set()
-    };
+    state.pages = specs.map((sp, pIdx) => ({
+      pageIndex: pIdx,
+      tag: sp.tag,
+      hint: sp.hint,
+      problems: generateProblems(state.step, state.subType, state.count)
+    }));
+
+    state.tablet.pageIdx = 0;
+    state.tablet.inputs = {};
+    state.tablet.unlocked = {};
+    state.tablet.checked = false;
+    state.tablet.activeKey = null;
+
     renderAll();
   }
 
-  /* ==========================================================================
-   * 5. 시각 징검다리 렌더링 헬퍼
-   * ========================================================================== */
+  /* ================= 5. 시각 징검다리 SVG/HTML 빌더 ================= */
+  const SLASH_SVG = `<svg class="u-dot-slash-svg" viewBox="0 0 24 24"><line x1="20" y1="4" x2="4" y2="20" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/></svg>`;
 
-  // [핵심 수정] 통합 번호 동그라미 바 (Stage 2, 5 뺄셈 등)
-  function renderUnifiedSubtractStrip(total, subCount, calloutText) {
-    let circles = '';
-    for (let i = 1; i <= total; i++) {
-      const isSlashed = i > total - subCount;
-      circles += `<span class="u-circle ${isSlashed ? 'slashed' : ''}">${i}</span>`;
-    }
-    return `
-      <div class="unified-strip-wrap">
-        <div class="strip-meta-row">
-          <span>모두 ${total}개</span>
-          <span class="strip-callout">${calloutText}</span>
-        </div>
-        <div class="unified-strip">${circles}</div>
-      </div>
-    `;
-  }
-
-  // 통합 번호 동그라미 바 (+1 추가용)
-  function renderUnifiedAddOneStrip(n) {
-    let circles = '';
-    for (let i = 1; i <= n; i++) {
-      circles += `<span class="u-circle blue-fill">${i}</span>`;
-    }
-    circles += `<span class="u-circle blue-add">+1</span>`;
-    return `<div class="unified-strip">${circles}</div>`;
-  }
-
-  // 인라인 1~10 미니 숫자 기차
-  function renderMiniTrain(startNum, dir, stepVal = 1) {
-    const target = dir === 'plus' ? startNum + stepVal : startNum - stepVal;
-    let cells = '';
-    for (let n = 1; n <= 10; n++) {
-      let cls = 'mini-train-cell';
-      let arrow = '';
-      if (n === startNum) {
-        cls += ' start';
-        arrow = dir === 'plus'
-          ? '<span class="mt-arrow right">➡</span>'
-          : '<span class="mt-arrow left">⬅</span>';
-      } else if (n === target) {
-        cls += dir === 'plus' ? ' target-p' : ' target-m';
+  function renderUnifiedCircles(n, mode, slashCount = 0, interactive = false) {
+    // mode: 'add1' | 'sub1' | 'subB' | 'addAB'
+    const iCls = interactive ? 'interactive-dot' : '';
+    let dots = '';
+    if (mode === 'add1') {
+      for (let i = 1; i <= n; i++) {
+        dots += `<div class="u-dot-col"><span class="u-dot filled-a ${iCls}">${i}</span></div>`;
       }
-      cells += `<div class="${cls}">${arrow}${n}</div>`;
+      dots += `<div class="u-dot-col"><span class="u-dot dashed-add">+1</span></div>`;
+      return `<div class="u-strip-wrap"><div class="u-strip">${dots}</div></div>`;
+    }
+    if (mode === 'sub1') {
+      // CRITICAL FIX: ALL N circles in ONE unified box, identical size/border/spacing, 1..N numbered, red diagonal slash ONLY on #N
+      for (let i = 1; i <= n; i++) {
+        const isLast = i === n;
+        dots += `<div class="u-dot-col">
+          <span class="u-dot ${iCls}">${i}${isLast ? SLASH_SVG : ''}</span>
+          ${isLast ? `<span class="u-dot-cap">마지막 1개만 X</span>` : ''}
+        </div>`;
+      }
+      return `<div class="u-strip-wrap">
+        <div class="u-strip-meta"><span>모두 ${n}개</span></div>
+        <div class="u-strip">${dots}</div>
+      </div>`;
+    }
+    if (mode === 'subB') {
+      for (let i = 1; i <= n; i++) {
+        const isSlashed = i > n - slashCount;
+        dots += `<div class="u-dot-col"><span class="u-dot ${iCls}">${i}${isSlashed ? SLASH_SVG : ''}</span></div>`;
+      }
+      return `<div class="u-strip-wrap"><div class="u-strip">${dots}</div></div>`;
+    }
+    return '';
+  }
+
+  function renderTwoColorDots(a, b, interactive = false) {
+    const iCls = interactive ? 'interactive-dot' : '';
+    let dots = '';
+    for (let i = 1; i <= a; i++) dots += `<div class="u-dot-col"><span class="u-dot filled-a ${iCls}">${i}</span></div>`;
+    for (let i = 1; i <= b; i++) dots += `<div class="u-dot-col"><span class="u-dot filled-b ${iCls}">${i}</span></div>`;
+    return `<div class="u-strip-wrap"><div class="u-strip">${dots}</div></div>`;
+  }
+
+  function renderMiniTrain(startVal, dir) {
+    const target = dir === 'plus' ? startVal + 1 : startVal - 1;
+    let cells = '';
+    for (let i = 1; i <= 10; i++) {
+      let cls = '';
+      let arrow = '';
+      if (i === startVal) {
+        cls = 'start';
+        arrow = dir === 'plus'
+          ? `<span class="ms-arrow-r">➡</span>`
+          : `<span class="ms-arrow-l">⬅</span>`;
+      } else if (i === target) {
+        cls = dir === 'plus' ? 'target-p' : 'target-m';
+      }
+      cells += `<div class="ms-cell ${cls}">${arrow}${i}</div>`;
     }
     return `<div class="mini-train-wrap"><div class="mini-train">${cells}</div></div>`;
   }
 
-  // 5×2 텐프레임
-  function renderTenFrame(filled, mode = 'fill') {
-    // mode: 'fill' (blue filled + dashed empty), 'outline' (empty), 'sub' (10 numbered circles, last `filled` slashed)
+  function renderTenFrame(filled, opts = {}) {
+    const secFill = opts.secFill || 0;
+    const guideEmpty = !!opts.guideEmpty;
+    const slashLast = opts.slashLast || 0;
+    const iCls = opts.interactive ? 'interactive-dot' : '';
     let cells = '';
-    for (let i = 1; i <= 10; i++) {
-      if (mode === 'outline') {
-        cells += `<div class="tf-cell"></div>`;
-      } else if (mode === 'sub') {
-        const isSlashed = i > 10 - filled;
-        cells += `<div class="tf-cell"><span class="tf-dot solid ${isSlashed ? 'slashed' : ''}">${i}</span></div>`;
-      } else {
-        if (i <= filled) cells += `<div class="tf-cell"><span class="tf-dot blue">${i}</span></div>`;
-        else cells += `<div class="tf-cell"><span class="tf-dot empty-dot"></span></div>`;
+    for (let i = 0; i < 10; i++) {
+      let inner = '';
+      if (i < filled) {
+        const isSlashed = slashLast > 0 && i >= filled - slashLast;
+        inner = `<span class="tf-dot ${iCls}">${isSlashed ? SLASH_SVG : ''}</span>`;
+      } else if (i < filled + secFill) {
+        inner = `<span class="tf-dot sec ${iCls}"></span>`;
+      } else if (guideEmpty) {
+        inner = `<span class="tf-dot empty-guide"></span>`;
       }
+      cells += `<div class="tf-cell">${inner}</div>`;
     }
     return `<div class="tf-grid">${cells}</div>`;
   }
 
-  // 쌍둥이 텐프레임 (Stage 10)
-  function renderTwinTenFrame(p) {
-    let f1 = '', f2 = '';
-    if (p.sub === 'tenplus') {
-      for (let i = 1; i <= 10; i++) f1 += `<div class="tf-cell"><span class="tf-dot blue"></span></div>`;
-      for (let i = 1; i <= 10; i++) f2 += `<div class="tf-cell">${i <= p.b ? '<span class="tf-dot orange"></span>' : ''}</div>`;
+  function renderTextbookBox(kind, topVal, leftVal, rightVal, blankPos, hint, isTablet, ansSlotHtml) {
+    // kind: 'gather' (위 2칸 -> 아래 1칸) | 'split' (위 1칸 -> 아래 2칸)
+    const cellVal = (val, pos) => {
+      if (blankPos === pos) {
+        return isTablet ? ansSlotHtml : '';
+      }
+      return val;
+    };
+
+    const miniDots = (n, cls) => {
+      if (hint !== 'high' || !n) return '';
+      let d = '';
+      for (let i = 0; i < n; i++) d += `<span class="tbx-mdot ${cls}"></span>`;
+      return `<div class="tbx-mini-dots">${d}</div>`;
+    };
+
+    if (kind === 'gather') {
+      const plusBadge = (hint === 'high' || hint === 'medium') ? `<span class="tbx-plus-badge">+</span>` : '';
+      const arrows = (hint === 'high' || hint === 'medium') ? `<div class="tbx-arrows gather"><span>↘</span><span>↙</span></div>` : '';
+      const leftDots = (blankPos !== 'left') ? miniDots(leftVal, 'c1') : '';
+      const rightDots = (blankPos !== 'right') ? miniDots(rightVal, 'c2') : '';
+      return `<div class="tbx-wrap">
+        <div class="tbx-box">
+          <div class="tbx-row-2 tbx-row-top">
+            <div class="tbx-cell ${blankPos === 'left' ? 'is-blank' : ''}">${leftDots}<span>${cellVal(leftVal, 'left')}</span></div>
+            <div class="tbx-cell ${blankPos === 'right' ? 'is-blank' : ''}">${rightDots}<span>${cellVal(rightVal, 'right')}</span></div>
+            ${plusBadge}
+          </div>
+          ${arrows}
+          <div class="tbx-row-1">
+            <div class="tbx-cell ${blankPos === 'bottom' ? 'is-blank' : ''}" style="width:100%;">${cellVal(topVal, 'bottom')}</div>
+          </div>
+        </div>
+      </div>`;
     } else {
-      for (let i = 1; i <= 10; i++) {
-        if (i <= p.a) f1 += `<div class="tf-cell"><span class="tf-dot blue"></span></div>`;
-        else f1 += `<div class="tf-cell"><span class="tf-dot orange-dash"></span></div>`;
-      }
-      for (let i = 1; i <= 10; i++) {
-        f2 += `<div class="tf-cell">${i <= p.rem ? '<span class="tf-dot orange"></span>' : ''}</div>`;
-      }
-    }
-    return `<div class="twin-tf">
-      <div class="tf-grid">${f1}</div>
-      <span style="font-weight:900;font-size:0.85rem;">+</span>
-      <div class="tf-grid">${f2}</div>
-    </div>`;
-  }
-
-  // 세로셈 렌더러 (Stage 5, 10, 11, 12)
-  function renderVerticalExpr(a, b, op, hint, isTwoDigit = true) {
-    const opHtml = op === '+'
-      ? `<span style="color:var(--plus-ink);font-weight:900;">+</span>`
-      : `<span style="color:var(--minus-ink);font-weight:900;">−</span>`;
-
-    if (!isTwoDigit) {
-      return `<div class="vert-box single-digit">
-        <span></span><span>${a}</span>
-        ${opHtml}<span>${b}</span>
-        <div class="v-line"></div>
-        <span></span><span class="v-ans-slot"></span>
+      const arrows = (hint === 'high' || hint === 'medium') ? `<div class="tbx-arrows split"><span>↙</span><span>↘</span></div>` : '';
+      return `<div class="tbx-wrap">
+        <div class="tbx-box">
+          <div class="tbx-row-1 tbx-row-top">
+            <div class="tbx-cell ${blankPos === 'top' ? 'is-blank' : ''}" style="width:100%;">${cellVal(topVal, 'top')}</div>
+          </div>
+          ${arrows}
+          <div class="tbx-row-2">
+            <div class="tbx-cell ${blankPos === 'left' ? 'is-blank' : ''}">${cellVal(leftVal, 'left')}</div>
+            <div class="tbx-cell ${blankPos === 'right' ? 'is-blank' : ''}">${cellVal(rightVal, 'right')}</div>
+          </div>
+        </div>
       </div>`;
     }
+  }
 
-    const t1 = Math.floor(a / 10) || '';
-    const o1 = a % 10;
-    const t2 = Math.floor(b / 10) || '';
-    const o2 = b % 10;
-    const showGuide = hint !== 'none';
-
-    return `<div class="vert-box">
-      ${showGuide ? `<span></span><span class="v-hdr tens">십</span><span class="v-hdr ones">일</span>` : ''}
-      <span></span><span class="${showGuide ? 'v-tens v-div' : ''}">${t1}</span><span class="${showGuide ? 'v-ones' : ''}">${o1}</span>
-      ${opHtml}<span class="${showGuide ? 'v-tens v-div' : ''}">${t2}</span><span class="${showGuide ? 'v-ones' : ''}">${o2}</span>
-      <div class="v-line"></div>
-      <span></span><span class="v-ans-slot"></span><span class="v-ans-slot"></span>
+  function renderVerticalMath(a, b, op, showPvGuide, ansHtml) {
+    const opCls = op === '+' ? 'color:var(--blue);' : 'color:var(--red);';
+    const opSym = op === '+' ? '+' : '−';
+    if (showPvGuide) {
+      const aT = a >= 10 ? Math.floor(a / 10) : '';
+      const aO = a % 10;
+      const bT = b >= 10 ? Math.floor(b / 10) : '';
+      const bO = b % 10;
+      return `<div class="vert-wrap">
+        <div class="vert-pv">
+          <span></span>
+          <span class="vert-pv-hdr vert-pv-ten pv-ten-color">십</span>
+          <span class="vert-pv-hdr pv-one-color">일</span>
+          <span></span>
+          <span class="vert-pv-ten pv-ten-color">${aT}</span>
+          <span class="pv-one-color">${aO}</span>
+          <span style="${opCls}">${opSym}</span>
+          <span class="vert-pv-ten pv-ten-color">${bT}</span>
+          <span class="pv-one-color">${bO}</span>
+        </div>
+        <div class="vert-line"></div>
+        ${ansHtml}
+      </div>`;
+    }
+    return `<div class="vert-wrap">
+      <div>${a}</div>
+      <div><span style="${opCls}margin-right:8px;">${opSym}</span>${b}</div>
+      <div class="vert-line"></div>
+      ${ansHtml}
     </div>`;
   }
 
-  // 12단계 십 모형 / 일 모형 시각 자료
-  function renderBase10Blocks(a, b, op) {
-    const t1 = Math.floor(a / 10), o1 = a % 10;
-    const t2 = Math.floor(b / 10), o2 = b % 10;
+  function renderPvBlocks(a, b, op) {
+    const aT = Math.floor(a / 10), aO = a % 10;
+    const bT = Math.floor(b / 10), bO = b % 10;
+    let rods = '', ones = '';
     if (op === '+') {
-      const rods1 = '<div class="b10-rod"></div>'.repeat(t1);
-      const units1 = '<div class="b10-unit"></div>'.repeat(o1);
-      const rods2 = '<div class="b10-rod"></div>'.repeat(t2);
-      const units2 = '<div class="b10-unit"></div>'.repeat(o2);
-      return `<div class="b10-wrap">
-        <div class="b10-group">${rods1}<div class="b10-units">${units1}</div></div>
-        <span style="font-weight:900;color:var(--plus-ink);">+</span>
-        <div class="b10-group">${rods2}<div class="b10-units">${units2}</div></div>
-      </div>`;
+      for (let i = 0; i < aT + bT; i++) rods += `<div class="ten-rod"></div>`;
+      for (let i = 0; i < aO + bO; i++) ones += `<div class="one-sq"></div>`;
     } else {
-      let rods = '';
-      for (let i = 1; i <= t1; i++) rods += `<div class="b10-rod ${i > t1 - t2 ? 'slashed' : ''}"></div>`;
-      let units = '';
-      for (let i = 1; i <= o1; i++) units += `<div class="b10-unit ${i > o1 - o2 ? 'slashed' : ''}"></div>`;
-      return `<div class="b10-wrap">
-        <div class="b10-group">${rods}<div class="b10-units">${units}</div></div>
-      </div>`;
+      for (let i = 0; i < aT; i++) {
+        const sl = i >= aT - bT ? SLASH_SVG : '';
+        rods += `<div class="ten-rod">${sl}</div>`;
+      }
+      for (let i = 0; i < aO; i++) {
+        const sl = i >= aO - bO ? SLASH_SVG : '';
+        ones += `<div class="one-sq">${sl}</div>`;
+      }
     }
+    return `<div class="pv-blocks">
+      <div style="display:flex;gap:2px;">${rods}</div>
+      ${ones ? `<div class="pv-ones-grid">${ones}</div>` : ''}
+    </div>`;
   }
 
-  /* ==========================================================================
-   * 6. 개별 문제 카드 HTML 생성 (인쇄용)
-   * ========================================================================== */
-  function renderPrintCard(p, idx, hint) {
+  function renderStep9Arch(p, hint) {
+    const [n0, n1, n2] = p.nums;
+    const [op1, op2] = p.ops;
+    const xMap = { 0: 14, 1: 58, 2: 102 };
+    const x1 = xMap[p.i1], x2 = xMap[p.i2], mx = (x1 + x2) / 2;
+    const col = p.sub === 'pair10' ? '#059669' : '#2563eb';
+    const badge = hint === 'high'
+      ? `<rect x="${mx - 14}" y="16" width="28" height="15" rx="4" fill="#ecfdf5" stroke="${col}" stroke-width="1.5"/>
+         <text x="${mx}" y="27" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f172a">${p.mid}</text>`
+      : `<rect x="${mx - 13}" y="16" width="26" height="15" rx="4" fill="#fff" stroke="#111" stroke-width="1.4"/>`;
+
+    return `<div>
+      <div style="display:flex;align-items:center;font-size:1.15rem;font-weight:900;">
+        <span style="width:28px;text-align:center;">${n0}</span>
+        <span style="width:16px;text-align:center;color:${op1==='+'?'var(--blue)':'var(--red)'};">${op1==='+'?'+':'−'}</span>
+        <span style="width:28px;text-align:center;">${n1}</span>
+        <span style="width:16px;text-align:center;color:${op2==='+'?'var(--blue)':'var(--red)'};">${op2==='+'?'+':'−'}</span>
+        <span style="width:28px;text-align:center;">${n2}</span>
+        <span>=</span>
+      </div>
+      <svg width="116" height="33" viewBox="0 0 116 33" style="display:block;overflow:visible;">
+        <path d="M ${x1} 2 L ${x1} 12 L ${x2} 12 L ${x2} 2 M ${mx} 12 L ${mx} 16" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/>
+        ${badge}
+      </svg>
+    </div>`;
+  }
+
+  /* ================= 6. 문제 카드 렌더링 (인쇄 & 태블릿 공용) ================= */
+  function renderProblemContent(p, idx, hint, isTablet, ansSlotHtml) {
     const num = idx + 1;
-    const opP = `<span class="op-plus">+</span>`;
-    const opM = `<span class="op-minus">−</span>`;
 
-    // 1단계: +1로 배우는 1 큰 수
-    if (p.st === 1) {
-      let extra = '';
-      if (hint === 'high') extra = renderUnifiedAddOneStrip(p.a);
-      else if (hint === 'medium') extra = renderMiniTrain(p.a, 'plus', 1);
-      return `<div class="q-card">
-        ${hint === 'medium' ? `<div class="banner-plus">[ + ] 더하기 · 1개 커져요 ➡</div>` : ''}
-        <div class="q-row">
-          <div class="math-expr"><span class="q-num">${num}</span> ${p.a}보다 1 큰 수 =</div>
-          <span class="ans-box"></span>
-        </div>
-        ${extra}
-        <div style="font-size:0.84rem;font-weight:800;color:#475569;margin-left:24px;">(${p.a} ${opP} 1 = □)</div>
-      </div>`;
+    // Step 1: +1 (1 큰 수)
+    if (p.step === 1) {
+      let vis = '';
+      if (hint === 'high') vis = renderUnifiedCircles(p.a, 'add1', 0, isTablet);
+      else if (hint === 'medium') vis = `<div class="brake-tag plus">[ + ] 더하기 · ➡ 뒤로 1칸</div>${renderMiniTrain(p.a, 'plus')}`;
+      return `<div class="q-row">
+        <div class="expr-main"><span class="q-num">${num}</span> ${p.a}보다 1 큰 수 =</div>
+        ${ansSlotHtml}
+      </div>
+      ${vis}
+      <div class="sub-eq">(${p.a} <span class="op-plus">+</span> 1 = □)</div>`;
     }
 
-    // 2단계: −1로 배우는 1 작은 수 (핵심 수정 적용!)
-    if (p.st === 2) {
-      let extra = '';
-      if (hint === 'high') extra = renderUnifiedSubtractStrip(p.a, 1, '마지막 1개만 지우기');
-      else if (hint === 'medium') extra = renderMiniTrain(p.a, 'minus', 1);
-      return `<div class="q-card">
-        ${hint === 'medium' ? `<div class="banner-minus">[ − ] 빼기 · 1개 작아져요 ⬅</div>` : ''}
-        <div class="q-row">
-          <div class="math-expr"><span class="q-num">${num}</span> ${p.a}보다 1 작은 수 =</div>
-          <span class="ans-box"></span>
-        </div>
-        ${extra}
-        <div style="font-size:0.84rem;font-weight:800;color:#475569;margin-left:24px;">(${p.a} ${opM} 1 = □)</div>
-      </div>`;
+    // Step 2: −1 (1 작은 수) — FIXED UNIFIED CIRCLES
+    if (p.step === 2) {
+      let vis = '';
+      if (hint === 'high') {
+        vis = renderUnifiedCircles(p.a, 'sub1', 1, isTablet);
+      } else if (hint === 'medium') {
+        vis = `<div class="brake-tag minus">[ − ] 빼기 · ⬅ 앞으로 1칸</div>${renderMiniTrain(p.a, 'minus')}`;
+      }
+      return `<div class="q-row">
+        <div class="expr-main"><span class="q-num">${num}</span> ${p.a}보다 1 작은 수 =</div>
+        ${ansSlotHtml}
+      </div>
+      ${vis}
+      <div class="sub-eq">(${p.a} <span class="op-minus">−</span> 1 = □)</div>`;
     }
 
-    // 3단계: + vs − 기호 브레이크
-    if (p.st === 3) {
+    // Step 3: + vs − 기호 브레이크
+    if (p.step === 3) {
       const isP = p.op === '+';
-      const opBadge = isP ? opP : opM;
-      let topBar = '';
-      let extra = '';
+      const opHtml = isP ? `<span class="op-plus">+</span>` : `<span class="op-minus">−</span>`;
+      let top = '';
       if (hint === 'high') {
-        extra = renderMiniTrain(p.a, isP ? 'plus' : 'minus', p.b);
-      } else if (hint === 'medium') {
-        topBar = `<div class="precheck-bar">
-          <span>기호 체크:</span>
-          <span class="pc-opt p">○ + 커짐 ➡</span>
-          <span class="pc-opt m">○ − 작아짐 ⬅</span>
-        </div>`;
+        top = isP ? `<div class="brake-tag plus">[ + ] 커져요 ➡</div>` : `<div class="brake-tag minus">[ − ] 작아져요 ⬅</div>`;
+      } else if (hint === 'medium' && !isTablet) {
+        top = `<div class="sign-bar"><span>기호 고르기:</span><span class="sign-pill p">○ + 커짐 ➡</span><span class="sign-pill m">○ − 작아짐 ⬅</span></div>`;
       }
-      return `<div class="q-card">
-        ${topBar}
-        <div class="q-row">
-          <div class="math-expr"><span class="q-num">${num}</span> ${p.a} ${opBadge} ${p.b} =</div>
-          <span class="ans-box"></span>
-        </div>
-        ${extra}
+      return `${top}
+      <div class="q-row">
+        <div class="expr-main"><span class="q-num">${num}</span> ${p.a} ${opHtml} 1 =</div>
+        ${ansSlotHtml}
       </div>`;
     }
 
-    // 4단계: 두 수 모으기 · 가르기
-    if (p.st === 4) {
-      const topVal = p.blank === 'top' ? '' : p.total;
-      const leftVal = p.blank === 'left' ? '' : p.p1;
-      const rightVal = p.blank === 'right' ? '' : p.p2;
-      let hintHtml = '';
+    // Step 4: 두 수 모으기·가르기 (교과서형 사각형 2행 표 v4.1)
+    if (p.step === 4) {
+      const blankPos = p.kind === 'gather' ? 'bottom' : (p.hideLeft ? 'left' : 'right');
+      const boxHtml = renderTextbookBox(p.kind, p.total, p.a, p.b, blankPos, hint, isTablet, ansSlotHtml);
+      let extra = '';
       if (hint === 'high') {
-        const d1 = '<span class="u-circle blue-fill" style="width:14px;height:14px;"></span>'.repeat(p.p1);
-        const d2 = '<span class="u-circle orange-fill" style="width:14px;height:14px;"></span>'.repeat(p.p2);
-        hintHtml = `<div style="display:flex;justify-content:center;align-items:center;gap:4px;">${d1}<span style="font-weight:900;color:#94a3b8;">|</span>${d2}</div>`;
-      } else if (hint === 'medium') {
-        const eqTxt = p.kind === 'gather'
-          ? `${p.p1} + ${p.p2} = □`
-          : `${p.total} − ${p.blank === 'left' ? p.p2 : p.p1} = □`;
-        hintHtml = `<div style="text-align:center;font-size:0.76rem;font-weight:800;color:#475569;">힌트: ${eqTxt}</div>`;
+        if (p.kind === 'gather') {
+          extra = `<div class="sub-eq" style="margin:0;text-align:center;">(${p.a} + ${p.b} = □)</div>`;
+        } else {
+          extra = `<div style="display:flex;justify-content:center;">${renderTwoColorDots(p.a, p.b, isTablet)}</div>`;
+        }
       }
-      return `<div class="q-card">
-        <div style="display:flex;align-items:flex-start;gap:6px;">
+      return `<div style="display:flex;align-items:flex-start;gap:6px;">
+        <span class="q-num">${num}</span>
+        ${boxHtml}
+      </div>${extra}`;
+    }
+
+    // Step 5: 한 자리 덧셈·뺄셈
+    if (p.step === 5) {
+      const opHtml = p.op === '+' ? `<span class="op-plus">+</span>` : `<span class="op-minus">−</span>`;
+      let vis = '';
+      if (hint === 'high') {
+        vis = p.op === '+' ? renderTwoColorDots(p.a, p.b, isTablet) : renderUnifiedCircles(p.a, 'subB', p.b, isTablet);
+      }
+      if (p.vert) {
+        return `<div style="display:flex;align-items:flex-start;gap:6px;">
           <span class="q-num">${num}</span>
-          <div class="bond-wrap">
-            <div class="bond-top">${topVal}</div>
-            <svg class="bond-lines" viewBox="0 0 96 16"><path d="M48 0 L20 16 M48 0 L76 16" stroke="#0f172a" stroke-width="2" fill="none"/></svg>
-            <div class="bond-bottom">
-              <div class="bond-part">${leftVal}</div>
-              <div class="bond-part">${rightVal}</div>
-            </div>
-          </div>
-        </div>
-        ${hintHtml}
-      </div>`;
+          ${renderVerticalMath(p.a, p.b, p.op, false, ansSlotHtml)}
+        </div>${vis}`;
+      }
+      return `<div class="q-row">
+        <div class="expr-main"><span class="q-num">${num}</span> ${p.a} ${opHtml} ${p.b} =</div>
+        ${ansSlotHtml}
+      </div>${vis}`;
     }
 
-    // 5단계: 한 자리 수 덧셈·뺄셈
-    if (p.st === 5) {
-      if (p.vert) {
-        return `<div class="q-card" style="align-items:center;">
-          <div style="width:100%;display:flex;align-items:center;"><span class="q-num">${num}</span></div>
-          ${renderVerticalExpr(p.a, p.b, p.op, hint, false)}
-        </div>`;
-      }
-      let extra = '';
+    // Step 6: □ 안의 수 찾기
+    if (p.step === 6) {
+      const opHtml = p.op === '+' ? `<span class="op-plus">+</span>` : `<span class="op-minus">−</span>`;
+      const eq = p.leftBlank
+        ? `${ansSlotHtml} ${opHtml} ${p.b} = ${p.c}`
+        : `${p.a} ${opHtml} ${ansSlotHtml} = ${p.c}`;
+      let vis = '';
       if (hint === 'high') {
         if (p.op === '+') {
-          const d1 = '<span class="u-circle blue-fill" style="width:15px;height:15px;"></span>'.repeat(p.a);
-          const d2 = '<span class="u-circle orange-fill" style="width:15px;height:15px;"></span>'.repeat(p.b);
-          extra = `<div class="unified-strip">${d1}<span style="font-weight:900;color:var(--plus-ink);">+</span>${d2}</div>`;
+          let dots = '';
+          const known = p.leftBlank ? p.b : p.a;
+          for (let i = 1; i <= known; i++) dots += `<span class="u-dot filled-a">${i}</span>`;
+          for (let i = 1; i <= p.ans; i++) dots += `<span class="u-dot dashed-add">${i}</span>`;
+          vis = `<div class="u-strip">${dots}</div>`;
         } else {
-          extra = renderUnifiedSubtractStrip(p.a, p.b, `${p.b}개 지우기`);
-        }
-      }
-      return `<div class="q-card">
-        <div class="q-row">
-          <div class="math-expr"><span class="q-num">${num}</span> ${p.a} ${p.op === '+' ? opP : opM} ${p.b} =</div>
-          <span class="ans-box"></span>
-        </div>
-        ${extra}
-      </div>`;
-    }
-
-    // 6단계: □ 안의 수 찾기
-    if (p.st === 6) {
-      const eq = p.op === '+'
-        ? (p.leftBlank ? `<span class="ans-box sm"></span> ${opP} ${p.a} = ${p.c}` : `${p.a} ${opP} <span class="ans-box sm"></span> = ${p.c}`)
-        : `${p.a} ${opM} <span class="ans-box sm"></span> = ${p.c}`;
-      let extra = '';
-      if (hint === 'high') {
-        if (p.op === '+') {
-          let cs = '';
-          for (let i = 1; i <= p.c; i++) cs += `<span class="u-circle ${i <= p.a ? 'blue-fill' : 'empty-dash'}">${i <= p.a ? i : ''}</span>`;
-          extra = `<div class="unified-strip">${cs}</div>`;
-        } else {
-          extra = renderUnifiedSubtractStrip(p.a, p.ans, `남은 수 ${p.c}개`);
+          vis = renderUnifiedCircles(p.a, 'subB', p.b, isTablet);
         }
       } else if (hint === 'medium') {
-        extra = `<div style="font-size:0.75rem;font-weight:800;color:#475569;text-align:right;">전체 ${p.op === '+' ? p.c : p.a} → (${p.op === '+' ? p.a : p.c}, □)</div>`;
+        const bPos = p.leftBlank ? (p.op === '+' ? 'left' : 'top') : (p.op === '+' ? 'right' : 'left');
+        vis = `<div style="transform:scale(0.84);transform-origin:left;max-width:150px;">${renderTextbookBox('split', p.op === '+' ? p.c : p.a, p.op === '+' ? p.a : p.b, p.op === '+' ? p.b : p.c, bPos, 'none', false, '')}</div>`;
       }
-      return `<div class="q-card">
-        <div class="q-row"><span class="q-num">${num}</span><div class="math-expr" style="margin:0 auto;">${eq}</div></div>
-        ${extra}
-      </div>`;
+      return `<div class="expr-main"><span class="q-num">${num}</span> ${eq}</div>${vis}`;
     }
 
-    // 7단계: 10 만들기 · 10 가르기
-    if (p.st === 7) {
-      const tf = hint === 'high' ? renderTenFrame(p.a, 'fill') : (hint === 'medium' ? renderTenFrame(0, 'outline') : '');
-      if (p.kind === 'bond10') {
-        return `<div class="q-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-            <span class="q-num">${num}</span>
-            <div class="bond-wrap">
-              <div class="bond-top">10</div>
-              <svg class="bond-lines" viewBox="0 0 96 16"><path d="M48 0 L20 16 M48 0 L76 16" stroke="#0f172a" stroke-width="2" fill="none"/></svg>
-              <div class="bond-bottom">
-                <div class="bond-part">${p.leftBlank ? '' : p.a}</div>
-                <div class="bond-part">${p.leftBlank ? p.a : ''}</div>
-              </div>
-            </div>
-            ${tf}
-          </div>
-        </div>`;
+    // Step 7: 10 만들기 · 10 가르기 (교과서형 사각형 2행 표 v4.1)
+    if (p.step === 7) {
+      const tf = hint !== 'none' ? renderTenFrame(p.a, { guideEmpty: hint === 'high', interactive: isTablet }) : '';
+      if (p.kind === 'gather10' || p.kind === 'split10') {
+        const boxKind = p.kind === 'gather10' ? 'gather' : 'split';
+        const blankPos = p.leftBlank ? 'left' : 'right';
+        const leftV = p.leftBlank ? p.ans : p.a;
+        const rightV = p.leftBlank ? p.a : p.ans;
+        const boxHtml = renderTextbookBox(boxKind, 10, leftV, rightV, blankPos, hint, isTablet, ansSlotHtml);
+        return `<div style="display:flex;align-items:flex-start;gap:6px;">
+          <span class="q-num">${num}</span>
+          ${boxHtml}
+        </div>${tf ? `<div class="tf-wrap">${tf}</div>` : ''}`;
       }
-      const eq = p.leftBlank ? `<span class="ans-box sm"></span> ${opP} ${p.a} = 10` : `${p.a} ${opP} <span class="ans-box sm"></span> = 10`;
-      return `<div class="q-card">
-        <div class="q-row"><span class="q-num">${num}</span><div class="math-expr" style="margin:0 auto;">${eq}</div></div>
-        <div style="display:flex;justify-content:center;">${tf}</div>
-      </div>`;
+      const eq = p.leftBlank ? `${ansSlotHtml} + ${p.a} = 10` : `${p.a} + ${ansSlotHtml} = 10`;
+      return `<div class="expr-main"><span class="q-num">${num}</span> ${eq}</div>${tf ? `<div class="tf-wrap">${tf}</div>` : ''}`;
     }
 
-    // 8단계: 10에서 빼기
-    if (p.st === 8) {
-      const tf = hint === 'high' ? renderTenFrame(p.a, 'sub') : (hint === 'medium' ? renderTenFrame(0, 'outline') : '');
-      return `<div class="q-card">
-        <div class="q-row">
-          <div class="math-expr"><span class="q-num">${num}</span> 10 ${opM} ${p.a} =</div>
-          <span class="ans-box"></span>
-        </div>
-        <div style="display:flex;justify-content:center;">${tf}</div>
-      </div>`;
+    // Step 8: 10에서 빼기
+    if (p.step === 8) {
+      let vis = '';
+      if (hint === 'high') vis = `<div class="tf-wrap">${renderTenFrame(10, { slashLast: p.b, interactive: isTablet })}</div>`;
+      else if (hint === 'medium') vis = `<div class="tf-wrap">${renderTenFrame(10, { interactive: isTablet })}<span class="brake-tag minus">${p.b}개 지우기</span></div>`;
+      return `<div class="q-row">
+        <div class="expr-main"><span class="q-num">${num}</span> 10 <span class="op-minus">−</span> ${p.b} =</div>
+        ${ansSlotHtml}
+      </div>${vis}`;
     }
 
-    // 9단계: 세 수의 덧셈·뺄셈
-    if (p.st === 9) {
-      const [n0, n1, n2] = p.nums;
-      const o1 = p.ops[0] === '+' ? `<span style="color:var(--plus-ink);">+</span>` : `<span style="color:var(--minus-ink);">−</span>`;
-      const o2 = p.ops[1] === '+' ? `<span style="color:var(--plus-ink);">+</span>` : `<span style="color:var(--minus-ink);">−</span>`;
+    // Step 9: 세 수의 덧셈·뺄셈
+    if (p.step === 9) {
       if (hint === 'none') {
-        return `<div class="q-card">
-          <div class="q-row">
-            <div class="math-expr"><span class="q-num">${num}</span> ${n0} ${o1} ${n1} ${o2} ${n2} =</div>
-            <span class="ans-box wide"></span>
-          </div>
+        const [n0, n1, n2] = p.nums;
+        const [o1, o2] = p.ops;
+        return `<div class="q-row">
+          <div class="expr-main"><span class="q-num">${num}</span> ${n0} ${o1==='+'?'+':'−'} ${n1} ${o2==='+'?'+':'−'} ${n2} =</div>
+          ${ansSlotHtml}
         </div>`;
       }
-      const xMap = { 0: 13, 1: 55, 2: 97 };
-      const x1 = xMap[p.i1], x2 = xMap[p.i2], midX = (x1 + x2) / 2;
-      const col = p.sub === 'pair10' ? '#059669' : '#1d4ed8';
-      return `<div class="q-card">
-        <div class="q-row" style="align-items:flex-start;">
-          <div style="display:flex;align-items:flex-start;gap:5px;">
-            <span class="q-num" style="margin-top:2px;">${num}</span>
-            <div>
-              <div style="display:flex;align-items:center;font-size:1.12rem;font-weight:900;">
-                <span style="width:26px;text-align:center;">${n0}</span>
-                <span style="width:16px;text-align:center;">${o1}</span>
-                <span style="width:26px;text-align:center;">${n1}</span>
-                <span style="width:16px;text-align:center;">${o2}</span>
-                <span style="width:26px;text-align:center;">${n2}</span>
-                <span style="margin-left:3px;">=</span>
-              </div>
-              <svg width="112" height="32" viewBox="0 0 112 32" style="display:block;overflow:visible;">
-                <path d="M ${x1} 2 L ${x1} 12 L ${x2} 12 L ${x2} 2 M ${midX} 12 L ${midX} 18" fill="none" stroke="${col}" stroke-width="2"/>
-                <rect x="${midX - 14}" y="17" width="28" height="15" rx="4" fill="${hint === 'high' ? '#ecfdf5' : '#ffffff'}" stroke="${col}" stroke-width="1.5"/>
-                ${hint === 'high' ? `<text x="${midX}" y="28" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f172a">${p.mid}</text>` : ''}
-              </svg>
-            </div>
-          </div>
-          <span class="ans-box wide"></span>
+      return `<div class="q-row" style="align-items:flex-start;">
+        <div style="display:flex;align-items:flex-start;gap:5px;">
+          <span class="q-num" style="margin-top:2px;">${num}</span>
+          ${renderStep9Arch(p, hint)}
         </div>
+        ${ansSlotHtml}
       </div>`;
     }
 
-    // 10단계: 받아올림 덧셈
-    if (p.st === 10) {
-      if (p.sub === 'carry_v') {
-        return `<div class="q-card" style="align-items:center;">
-          <div style="width:100%;display:flex;align-items:center;"><span class="q-num">${num}</span></div>
-          ${renderVerticalExpr(p.a, p.b, '+', hint, true)}
-        </div>`;
-      }
-      let extra = '';
+    // Step 10: 받아올림 덧셈 (합 11~18)
+    if (p.step === 10) {
+      let vis = '';
       if (hint === 'high') {
-        extra = renderTwinTenFrame(p);
+        if (p.sub === 'tenplus') {
+          vis = `<div class="tf-wrap">${renderTenFrame(10)}<span>+</span>${renderTenFrame(p.b)}</div>`;
+        } else {
+          vis = `<div class="tf-wrap">${renderTenFrame(p.a, { secFill: p.need })}<span>+</span>${renderTenFrame(0, { secFill: p.rem })}</div>`;
+        }
       } else if (hint === 'medium' && p.sub !== 'tenplus') {
-        extra = `<div style="display:flex;align-items:center;justify-content:space-between;font-size:0.75rem;font-weight:800;color:#059669;padding-left:24px;">
-          <span>${p.b} 가르기 → [ □ ] + [ □ ]</span>
-          <span>10 + □ = □</span>
+        vis = `<div style="font-size:0.75rem;font-weight:800;color:var(--green-dark);margin-left:24px;">
+          10 만들기 가르기: ${p.b} ➜ [ ${p.need} ] 와 [ ${p.rem} ] → 10 + ${p.rem}
         </div>`;
       }
-      return `<div class="q-card">
-        <div class="q-row">
-          <div class="math-expr"><span class="q-num">${num}</span> ${p.a} ${opP} ${p.b} =</div>
-          <span class="ans-box wide"></span>
-        </div>
-        ${extra}
-      </div>`;
+      if (p.vert) {
+        return `<div style="display:flex;align-items:flex-start;gap:6px;">
+          <span class="q-num">${num}</span>
+          ${renderVerticalMath(p.a, p.b, '+', false, ansSlotHtml)}
+        </div>${vis}`;
+      }
+      return `<div class="q-row">
+        <div class="expr-main"><span class="q-num">${num}</span> ${p.a} <span class="op-plus">+</span> ${p.b} =</div>
+        ${ansSlotHtml}
+      </div>${vis}`;
     }
 
-    // 11단계: 받아내림 뺄셈
-    if (p.st === 11) {
-      if (p.vert) {
-        return `<div class="q-card" style="align-items:center;">
-          <div style="width:100%;display:flex;align-items:center;"><span class="q-num">${num}</span></div>
-          ${renderVerticalExpr(p.a, p.b, '-', hint, true)}
-        </div>`;
-      }
-      let extra = '';
+    // Step 11: 받아내림 뺄셈 (십몇 − 몇)
+    if (p.step === 11) {
+      let vis = '';
       if (hint === 'high') {
-        const onesDots = '<span class="u-circle orange-fill" style="width:14px;height:14px;"></span>'.repeat(p.ones);
-        extra = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;">
-          ${renderTenFrame(p.b, 'sub')}
-          <span style="font-weight:900;">+</span>
-          <div style="display:flex;gap:2px;flex-wrap:wrap;max-width:56px;">${onesDots}</div>
-        </div>`;
+        let onesDots = '';
+        for (let i = 1; i <= p.ones; i++) onesDots += `<span class="u-dot filled-b" style="width:16px;height:16px;font-size:0.6rem;">${i}</span>`;
+        vis = `<div class="tf-wrap">${renderTenFrame(10, { slashLast: p.b, interactive: isTablet })}<span>+</span><div style="display:flex;gap:2px;flex-wrap:wrap;max-width:60px;">${onesDots}</div></div>`;
       } else if (hint === 'medium') {
-        extra = `<div style="font-size:0.74rem;font-weight:800;color:var(--minus-ink);padding-left:24px;">
-          ${p.a} → (10, ${p.ones}) · 먼저 10 − ${p.b} = □ → □ + ${p.ones}
+        vis = `<div style="font-size:0.74rem;font-weight:800;color:var(--red-dark);margin-left:24px;">
+          ${p.a} ➜ [ 10 ]과 [ ${p.ones} ] → (10 − ${p.b}) + ${p.ones}
         </div>`;
       }
-      return `<div class="q-card">
-        <div class="q-row">
-          <div class="math-expr"><span class="q-num">${num}</span> ${p.a} ${opM} ${p.b} =</div>
-          <span class="ans-box wide"></span>
-        </div>
-        ${extra}
-      </div>`;
-    }
-
-    // 12단계: 두 자리 수 덧셈·뺄셈 (받아올림·내림 없음)
-    if (p.st === 12) {
       if (p.vert) {
-        return `<div class="q-card" style="align-items:center;">
-          <div style="width:100%;display:flex;align-items:center;"><span class="q-num">${num}</span></div>
-          ${renderVerticalExpr(p.a, p.b, p.op, hint, true)}
-          ${hint === 'high' ? renderBase10Blocks(p.a, p.b, p.op) : ''}
-        </div>`;
+        return `<div style="display:flex;align-items:flex-start;gap:6px;">
+          <span class="q-num">${num}</span>
+          ${renderVerticalMath(p.a, p.b, '-', false, ansSlotHtml)}
+        </div>${vis}`;
       }
-      const fmt2 = (n) => {
-        if (hint === 'none') return n;
-        const t = Math.floor(n / 10), o = n % 10;
-        return t > 0 ? `<span class="v-tens">${t}</span><span class="v-ones">${o}</span>` : `<span class="v-ones">${o}</span>`;
-      };
-      return `<div class="q-card">
-        <div class="q-row">
-          <div class="math-expr"><span class="q-num">${num}</span> ${fmt2(p.a)} ${p.op === '+' ? opP : opM} ${fmt2(p.b)} =</div>
-          <span class="ans-box wide"></span>
-        </div>
-        ${hint === 'high' ? renderBase10Blocks(p.a, p.b, p.op) : ''}
-      </div>`;
+      return `<div class="q-row">
+        <div class="expr-main"><span class="q-num">${num}</span> ${p.a} <span class="op-minus">−</span> ${p.b} =</div>
+        ${ansSlotHtml}
+      </div>${vis}`;
     }
 
+    // Step 12: 두 자리 수 덧셈·뺄셈
+    if (p.step === 12) {
+      const vis = hint === 'high' ? renderPvBlocks(p.a, p.b, p.op) : '';
+      const showPv = hint !== 'none';
+      if (p.vert) {
+        return `<div style="display:flex;align-items:flex-start;justify-content:space-around;gap:6px;">
+          <span class="q-num">${num}</span>
+          ${renderVerticalMath(p.a, p.b, p.op, showPv, ansSlotHtml)}
+          ${vis}
+        </div>`;
+      }
+      const opHtml = p.op === '+' ? `<span class="op-plus">+</span>` : `<span class="op-minus">−</span>`;
+      return `<div class="q-row">
+        <div class="expr-main"><span class="q-num">${num}</span> ${p.a} ${opHtml} ${p.b} =</div>
+        ${ansSlotHtml}
+      </div>${vis}`;
+    }
     return '';
   }
 
-  /* ==========================================================================
-   * 7. 인쇄용 A4 시트 전체 렌더링
-   * ========================================================================== */
-  function renderPrintSheets() {
-    const container = document.getElementById('sheets-container');
-    const info = STAGE_INFO[state.stage];
-    const sub = state.subtypes[state.stage] || '';
-    const isVertMode = (state.stage === 5 && sub.endsWith('_v'))
-      || (state.stage === 10 && sub === 'carry_v')
-      || (state.stage === 11 && sub === 'borrow_v')
-      || (state.stage === 12 && (sub.endsWith('_v') || sub === 'tens_vh'));
+  /* ================= 7. A4 인쇄 뷰 & 태블릿 뷰 렌더링 ================= */
+  function getGridColsClass(step, subType, count) {
+    const isVert = (step === 5 && (subType === 'add_v' || subType === 'sub_v'))
+      || (step === 10 && subType === 'v')
+      || (step === 11 && subType === 'v')
+      || (step === 12 && subType !== 'mix_h');
+    const isCompactBox = step === 4 || (step === 7 && subType !== 'eq');
+    if ((isVert || isCompactBox) && count >= 16) return 'cols-4';
+    if ((isVert || isCompactBox) && count === 12) return 'cols-3';
+    return '';
+  }
 
-    // 문제 수와 세로/가로 여부에 따라 열 수 자동 결정
-    let colClass = '';
-    if (state.count >= 16) {
-      colClass = isVertMode ? 'cols-4' : (state.stage === 3 || state.stage === 4 || state.stage === 5 ? 'cols-3' : '');
-    }
+  function renderPrintPages() {
+    const container = document.getElementById('print-area');
+    const stepMeta = STEPS[state.step];
+    const studentTxt = state.student.trim() || '&nbsp;';
+    const colsCls = getGridColsClass(state.step, state.subType, state.count);
 
-    const hintLabelMap = { high: '도움 많음', medium: '도움 보통', none: '도움 없음' };
-    const hintClsMap = { high: 'hint-high', medium: 'hint-med', none: 'hint-none' };
+    let html = state.pages.map(pg => {
+      const guide = stepMeta.guides[pg.hint];
+      const signalHtml = state.step === 3 ? `
+        <div class="signal-banner">
+          <div class="sig-box plus"><span class="sig-op">+</span> 더하기 · 커져요 ➡</div>
+          <div class="sig-box minus"><span class="sig-op">−</span> 빼기 · 작아져요 ⬅</div>
+        </div>` : '';
 
-    let html = state.pages.map((pg) => {
-      const guide = info.guides[pg.hint];
-      const trafficHtml = state.stage === 3 ? `
-        <div class="traffic-banner">
-          <div class="tb-pill plus"><span style="font-size:1.3rem;">+</span> 더하기 · 커져요 ➡ (파랑)</div>
-          <div class="tb-pill minus"><span style="font-size:1.35rem;">−</span> 빼기 · 작아져요 ⬅ (빨강)</div>
+      const cards = pg.problems.map((p, i) => {
+        const wide = p.ans >= 10 || state.step >= 9 ? 'wide' : '';
+        const ansBox = `<span class="ans-box ${wide}"></span>`;
+        return `<div class="q-card">${renderProblemContent(p, i, pg.hint, false, ansBox)}</div>`;
+      }).join('');
+
+      return `<section class="worksheet-page density-${state.count}">
+        <div class="ws-header">
+          <div class="ws-header-top">
+            <div>
+              <span class="ws-badge">${state.step}단계 · ${stepMeta.name}</span>
+              <span class="ws-page-tag">${pg.tag}</span>
+            </div>
+            <div>${state.school || '가덕초등학교 2학년 1반'}</div>
+          </div>
+          <div class="ws-title-row">
+            <h2 class="ws-title">${stepMeta.title}</h2>
+            <div class="ws-meta">
+              <div>날짜: <span class="ws-meta-line"></span></div>
+              <div>이름: <span class="ws-meta-line">${studentTxt}</span></div>
+            </div>
+          </div>
+          <div class="ws-guide">💡 ${guide}</div>
         </div>
-      ` : '';
-
-      return `
-        <section class="a4-sheet density-${state.count}">
-          <div class="sheet-header">
-            <div class="sh-top">
-              <div class="sh-badges">
-                <span class="sh-badge">수학 ${state.stage}단계</span>
-                <span class="sh-badge ${hintClsMap[pg.hint]}">${hintLabelMap[pg.hint]}</span>
-                ${pg.tag ? `<span class="sh-badge dark">${pg.tag}</span>` : ''}
-              </div>
-              <div>${state.school || '가덕초등학교 2학년 1반'}</div>
-            </div>
-            <div class="sh-title-row">
-              <h2 class="sh-title">${info.title}</h2>
-              <div class="sh-meta">
-                <div>날짜: <span class="sh-line"></span></div>
-                <div>이름: <span class="sh-line">${state.student}</span></div>
-              </div>
-            </div>
-            <div class="sh-guide">💡 ${guide}</div>
-          </div>
-
-          <div class="sheet-body">
-            ${trafficHtml}
-            <div class="q-grid ${colClass}">
-              ${pg.problems.map((p, idx) => renderPrintCard(p, idx, pg.hint)).join('')}
-            </div>
-          </div>
-
-          <footer class="sheet-footer">
-            <span>기초 수학 징검다리 v4.0 · 오늘도 스스로 해낸 내가 자랑스러워요! ⭐</span>
-            <span>${info.title} (${state.count}문제)</span>
-          </footer>
-        </section>
-      `;
+        <div class="ws-body">
+          ${signalHtml}
+          <div class="problem-grid ${colsCls}">${cards}</div>
+        </div>
+        <footer class="ws-footer">
+          <span>천천히, 기호와 그림을 잘 보고 풀면 누구나 수학 박사! ⭐</span>
+          <span>기초 수학 징검다리 v4.1 · ${state.count}문제</span>
+        </footer>
+      </section>`;
     }).join('');
 
-    // 교사용 정답지 마지막 장 포함
-    if (state.ansKey) {
-      const ansCards = state.pages.map((pg, pIdx) => `
-        <div class="q-card">
-          <div style="font-weight:900;border-bottom:1px solid #cbd5e1;padding-bottom:3px;font-size:0.88rem;">
-            ${pg.tag || `${pIdx + 1}쪽`} (${hintLabelMap[pg.hint]}) 정답
+    if (state.showAnswerKey) {
+      const ansBlocks = state.pages.map((pg, idx) => `
+        <div class="q-card" style="justify-content:flex-start;">
+          <div style="font-weight:900;border-bottom:1.5px solid #cbd5e1;padding-bottom:3px;font-size:0.86rem;">
+            ${idx + 1}쪽 (${pg.tag}) 정답
           </div>
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:0.86rem;font-weight:800;">
-            ${pg.problems.map((p, i) => `<div>(${i + 1}) <span style="color:var(--minus-ink);">${p.ans}</span></div>`).join('')}
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:0.84rem;font-weight:800;">
+            ${pg.problems.map((p, i) => `<div>(${i + 1}) <span style="color:var(--red);">${p.ans}</span></div>`).join('')}
           </div>
         </div>
       `).join('');
 
-      html += `
-        <section class="a4-sheet">
-          <div class="sheet-header">
-            <div class="sh-top">
-              <span class="sh-badge dark">교사용 정답지</span>
-              <div>${state.school || '가덕초등학교 2학년 1반'}</div>
-            </div>
-            <div class="sh-title-row">
-              <h2 class="sh-title">${info.title} — 정답표</h2>
-            </div>
+      html += `<section class="worksheet-page">
+        <div class="ws-header">
+          <div class="ws-header-top">
+            <span class="ws-badge">교사용 정답지</span>
+            <div>${state.school || '가덕초등학교 2학년 1반'}</div>
           </div>
-          <div class="sheet-body">
-            <div class="q-grid" style="grid-template-columns:1fr;gap:10px;">${ansCards}</div>
-          </div>
-          <footer class="sheet-footer">
-            <span>기초 수학 징검다리 무한 학습지 생성기 (완전판 v4.0)</span>
-            <span>교사용 정답지</span>
-          </footer>
-        </section>
-      `;
+          <div class="ws-title-row"><h2 class="ws-title">${stepMeta.title} 정답표</h2></div>
+        </div>
+        <div class="ws-body">
+          <div class="problem-grid" style="grid-auto-rows:auto;align-content:start;">${ansBlocks}</div>
+        </div>
+        <footer class="ws-footer"><span>기초 수학 징검다리 v4.1</span><span>교사용 정답지</span></footer>
+      </section>`;
     }
 
     container.innerHTML = html;
   }
 
-  /* ==========================================================================
-   * 8. 태블릿 직접 풀이 모드 렌더링
-   * ========================================================================== */
-  function renderTabletMode() {
-    const panel = document.getElementById('tablet-panel');
-    const pg = state.pages[0];
+  function renderTabletView() {
+    const container = document.getElementById('tablet-area');
+    const pg = state.pages[state.tablet.pageIdx] || state.pages[0];
     if (!pg) return;
 
-    const info = STAGE_INFO[state.stage];
-    const problems = pg.problems;
-    let correctCnt = 0;
+    const pKey = (i) => `${state.tablet.pageIdx}_${i}`;
+    let solvedCnt = 0, correctCnt = 0;
+    pg.problems.forEach((p, i) => {
+      const v = state.tablet.inputs[pKey(i)];
+      if (v !== undefined && v !== '') solvedCnt++;
+      if (state.tablet.checked && v !== undefined && v !== '' && Number(v) === p.ans) correctCnt++;
+    });
 
-    const visibleIndices = state.tb.retryOnly
-      ? [...state.tb.wrongIndices]
-      : problems.map((_, i) => i);
+    const pageTabs = state.pages.length > 1 ? `
+      <div class="tb-page-tabs">
+        ${state.pages.map((page, idx) => `
+          <button type="button" class="pill ${idx === state.tablet.pageIdx ? 'active' : ''}" data-tb-page="${idx}">
+            ${idx + 1}쪽 (${page.tag})
+          </button>`).join('')}
+      </div>` : '';
 
-    const cardsHtml = visibleIndices.map((i) => {
-      const p = problems[i];
-      const val = state.tb.inputs[i] ?? '';
-      const isOk = state.tb.checked && val !== '' && Number(val) === p.ans;
-      const isNo = state.tb.checked && !isOk;
-      if (isOk) correctCnt++;
+    const reward = (state.tablet.checked && correctCnt === pg.problems.length)
+      ? `<div class="reward-banner">🎉 와! ${pg.problems.length}문제 모두 정답! 정말 대단해요! ⭐⭐⭐</div>` : '';
 
-      const needsLock = state.stage === 3 && (state.hint === 'high' || state.hint === 'medium');
-      const isLocked = needsLock && !state.tb.unlocked[i];
-      const isSel = !isLocked && state.tb.selected === i;
+    const cards = pg.problems.map((p, i) => {
+      const key = pKey(i);
+      const val = state.tablet.inputs[key] ?? '';
+      const isOk = state.tablet.checked && val !== '' && Number(val) === p.ans;
+      const isWrong = state.tablet.checked && !isOk;
+      const needsLock = p.step === 3 && pg.hint === 'medium';
+      const unlocked = !needsLock || state.tablet.unlocked[key];
+      const focusCls = state.tablet.activeKey === key ? 'active-focus' : '';
 
-      let lockHtml = '';
-      if (needsLock) {
-        const uP = state.tb.unlocked[i] && p.op === '+' ? 'unlocked-p' : '';
-        const uM = state.tb.unlocked[i] && p.op === '-' ? 'unlocked-m' : '';
-        lockHtml = `<div class="tb-lock-row">
-          <button type="button" class="tb-sign-btn ${uP}" data-tb-sign="+" data-idx="${i}">+ 커져요 ➡</button>
-          <button type="button" class="tb-sign-btn ${uM}" data-tb-sign="-" data-idx="${i}">− 작아져요 ⬅</button>
-        </div>`;
-      }
+      const lockRow = needsLock ? `
+        <div class="tb-lock-row">
+          <button type="button" class="tb-lock-btn ${unlocked && p.op==='+' ? 'ok-plus' : ''}" data-tb-lock="+" data-tb-i="${i}">+ 커짐 ➡</button>
+          <button type="button" class="tb-lock-btn ${unlocked && p.op==='-' ? 'ok-minus' : ''}" data-tb-lock="-" data-tb-i="${i}">− 작아짐 ⬅</button>
+        </div>` : '';
 
-      // 문제 텍스트 및 시각 힌트
-      const opP = `<span class="op-plus">+</span>`;
-      const opM = `<span class="op-minus">−</span>`;
-      let expr = '';
-      let visual = '';
+      const inpHtml = unlocked
+        ? `<input type="text" inputmode="numeric" class="tb-input ${focusCls}" data-tb-inp="${key}" value="${val}" placeholder="?">`
+        : `<button type="button" class="tb-input locked" data-tb-locked="${i}">🔒</button>`;
 
-      if (p.st === 1) {
-        expr = `${p.a}보다 1 큰 수 =`;
-        if (state.hint === 'high') visual = renderUnifiedAddOneStrip(p.a);
-        else if (state.hint === 'medium') visual = renderMiniTrain(p.a, 'plus', 1);
-      } else if (p.st === 2) {
-        expr = `${p.a}보다 1 작은 수 =`;
-        if (state.hint === 'high') visual = renderUnifiedSubtractStrip(p.a, 1, '마지막 1개만 지우기');
-        else if (state.hint === 'medium') visual = renderMiniTrain(p.a, 'minus', 1);
-      } else if (p.st === 3) {
-        expr = `${p.a} ${p.op === '+' ? opP : opM} ${p.b} =`;
-        if (state.hint === 'high') visual = renderMiniTrain(p.a, p.op === '+' ? 'plus' : 'minus', p.b);
-      } else if (p.st === 4) {
-        expr = p.kind === 'gather' ? `${p.p1}와 ${p.p2} 모으기 =` : `${p.total} 가르기 (${p.blank === 'left' ? p.p2 : p.p1}, □)`;
-      } else if (p.st === 5) {
-        expr = `${p.a} ${p.op === '+' ? opP : opM} ${p.b} =`;
-        if (state.hint === 'high' && p.op === '-') visual = renderUnifiedSubtractStrip(p.a, p.b, `${p.b}개 지우기`);
-      } else if (p.st === 6) {
-        expr = p.op === '+' ? `${p.a} ${opP} □ = ${p.c}` : `${p.a} ${opM} □ = ${p.c}`;
-      } else if (p.st === 7) {
-        expr = `${p.a} ${opP} □ = 10`;
-        if (state.hint === 'high') visual = renderTenFrame(p.a, 'fill');
-      } else if (p.st === 8) {
-        expr = `10 ${opM} ${p.a} =`;
-        if (state.hint === 'high') visual = renderTenFrame(p.a, 'sub');
-      } else if (p.st === 9) {
-        expr = `${p.nums[0]} ${p.ops[0]} ${p.nums[1]} ${p.ops[1]} ${p.nums[2]} =`;
-      } else if (p.st === 10) {
-        expr = `${p.a} ${opP} ${p.b} =`;
-        if (state.hint === 'high') visual = renderTwinTenFrame(p);
-      } else if (p.st === 11) {
-        expr = `${p.a} ${opM} ${p.b} =`;
-        if (state.hint === 'high') visual = renderTenFrame(p.b, 'sub');
-      } else if (p.st === 12) {
-        expr = `${p.a} ${p.op === '+' ? opP : opM} ${p.b} =`;
-        if (state.hint === 'high') visual = renderBase10Blocks(p.a, p.b, p.op);
-      }
-
-      return `<div class="tb-card ${isSel ? 'is-selected' : ''} ${isOk ? 'is-correct' : (isNo ? 'is-wrong' : '')}" id="tb-card-${i}">
-        ${lockHtml}
-        <div class="q-row">
-          <div class="math-expr"><span class="q-num">${i + 1}</span> ${expr}</div>
-          <button type="button" class="tb-ans-btn ${isLocked ? 'locked' : ''}" data-tb-sel="${i}">
-            ${isLocked ? '🔒' : (val !== '' ? val : '?')}
-          </button>
-        </div>
-        ${visual}
-        ${isNo ? `<div style="font-size:0.8rem;font-weight:900;color:var(--minus-ink);">다시 한 번 천천히 살펴볼까요? (정답: ${p.ans})</div>` : ''}
+      return `<div class="tb-card ${isOk ? 'is-correct' : (isWrong ? 'is-wrong' : '')}" id="tbc-${i}">
+        ${lockRow}
+        ${renderProblemContent(p, i, pg.hint, true, inpHtml)}
+        ${isWrong ? `<div style="font-size:0.8rem;font-weight:900;color:var(--red);">정답은 ${p.ans}이에요!</div>` : ''}
       </div>`;
     }).join('');
 
-    const totalVisible = visibleIndices.length;
-    const isPerfect = state.tb.checked && correctCnt === totalVisible && totalVisible > 0;
-    const hasWrong = state.tb.checked && correctCnt < totalVisible;
+    const numpad = state.tablet.showNumpad ? `
+      <div class="numpad-dock">
+        ${[1,2,3,4,5,6,7,8,9,0].map(n => `<button type="button" class="np-key" data-np="${n}">${n}</button>`).join('')}
+        <button type="button" class="np-key del" data-np="del">⌫ 지우기</button>
+        <button type="button" class="np-key next" data-np="next">다음 ➡</button>
+      </div>` : '';
 
-    const digitsHtml = [1,2,3,4,5,6,7,8,9,0].map(n =>
-      `<button type="button" class="k-btn" data-key="${n}">${n}</button>`
-    ).join('');
-
-    panel.innerHTML = `
-      <div class="tb-header">
-        <div>
-          <strong style="font-size:1.12rem;">📱 ${info.title}</strong>
-          <div style="font-size:0.8rem;color:#64748b;">
-            ${state.stage === 3 && (state.hint !== 'none') ? '먼저 [+ 커져요] 또는 [− 작아져요] 버튼을 눌러 자물쇠(🔒)를 열어주세요!' : '빈칸(?)을 터치하고 아래 숫자 키패드로 답을 입력하세요.'}
-          </div>
+    container.innerHTML = `
+      <div class="tb-bar">
+        <div style="font-weight:900;font-size:0.95rem;">
+          풀은 문제: <span style="color:var(--blue);">${solvedCnt} / ${pg.problems.length}</span>
+          ${state.tablet.checked ? `<span style="margin-left:10px;color:var(--green);">점수: ${correctCnt}점</span>` : ''}
         </div>
-        <div class="tb-score">점수: ${state.tb.checked ? `${correctCnt} / ${totalVisible}` : `0 / ${totalVisible}`}</div>
-      </div>
-
-      <div class="tb-grid">${cardsHtml}</div>
-
-      ${isPerfect ? `<div class="tb-feedback-banner perfect">최고예요! 🌟 모든 문제를 정확하게 맞혔어요!</div>` : ''}
-      ${hasWrong ? `<div class="tb-feedback-banner encourage">아주 잘하고 있어요! 틀린 문제만 다시 한 번 천천히 살펴볼까요?</div>` : ''}
-
-      <div class="keypad-box">
-        <div class="keypad-digits">${digitsHtml}</div>
-        <div class="keypad-actions">
-          <button type="button" class="k-btn del" data-key="del">⌫ 지우기</button>
-          <button type="button" class="k-btn check" data-key="check">✅ 채점하기</button>
-          ${hasWrong ? `<button type="button" class="k-btn retry" data-key="retry">🔄 틀린 문제만 다시 풀기</button>` : ''}
-          <button type="button" class="k-btn newset" data-key="newset">🎲 새 문제 풀기</button>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="pill ${state.tablet.showNumpad ? 'active' : ''}" id="tb-toggle-np">⌨️ 숫자패드</button>
+          <button type="button" class="btn-action" style="background:var(--green);color:#fff;padding:7px 12px;" id="tb-check">✅ 채점하기</button>
+          <button type="button" class="btn-action" style="background:var(--amber);color:#fff;padding:7px 12px;" id="tb-retry">🔄 오답만 다시</button>
+          <button type="button" class="btn-action btn-refresh" style="padding:7px 12px;" id="tb-new">✨ 새 문제</button>
         </div>
       </div>
+      ${pageTabs}
+      ${reward}
+      <div class="tb-grid">${cards}</div>
+      ${numpad}
     `;
   }
 
-  /* ==========================================================================
-   * 9. 컨트롤 UI 동기화 & 전체 렌더링
-   * ========================================================================== */
-  function renderControls() {
-    // 모드 전환
-    document.querySelectorAll('#mode-switch .mode-btn').forEach(b => {
+  /* ================= 8. 컨트롤 UI 동기화 ================= */
+  function syncControls() {
+    document.body.classList.toggle('color-mode', state.colorMode);
+
+    document.querySelectorAll('.mode-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.mode === state.mode);
     });
 
     // 4개 영역 12단계 버튼
-    document.getElementById('stage-groups').innerHTML = STAGE_GROUPS.map(g => `
-      <div class="stage-group">
-        <div class="sg-title">${g.title}</div>
-        <div class="sg-btns">
-          ${g.stages.map(s => `<button type="button" class="stage-btn ${state.stage === s.id ? 'active' : ''}" data-stage="${s.id}">${s.name}</button>`).join('')}
+    document.getElementById('step-domains').innerHTML = DOMAINS.map(d => `
+      <div class="domain-card ${d.id}">
+        <div class="domain-label">${d.name}</div>
+        <div class="step-list">
+          ${d.steps.map(sId => `
+            <button type="button" class="step-btn ${state.step === sId ? 'active' : ''}" data-step="${sId}">
+              <span class="step-num">${sId}</span>
+              <span>${STEPS[sId].name}</span>
+            </button>`).join('')}
         </div>
       </div>
     `).join('');
 
     // 세부 유형
-    const subRow = document.getElementById('subtype-row');
-    const subs = SUBTYPES[state.stage];
-    if (subs) {
+    const stepMeta = STEPS[state.step];
+    const subRow = document.getElementById('sub-row');
+    if (stepMeta.subtypes) {
       subRow.style.display = 'flex';
-      document.getElementById('subtype-btns').innerHTML = subs.map(s =>
-        `<button type="button" class="pill-btn ${state.subtypes[state.stage] === s.id ? 'active' : ''}" data-sub="${s.id}">${s.label}</button>`
-      ).join('');
+      document.getElementById('sub-pills').innerHTML = stepMeta.subtypes.map(st => `
+        <button type="button" class="pill ${state.subType === st.id ? 'active' : ''}" data-sub="${st.id}">${st.label}</button>
+      `).join('');
     } else {
       subRow.style.display = 'none';
     }
 
-    // 힌트 단계
-    document.getElementById('hint-btns').innerHTML = [
-      { id: 'high', label: '도움 많음' },
-      { id: 'medium', label: '도움 보통' },
-      { id: 'none', label: '도움 없음' }
-    ].map(h => `<button type="button" class="pill-btn ${state.hint === h.id ? 'active' : ''}" data-hint="${h.id}">${h.label}</button>`).join('');
+    // 힌트 수준 (마스터 세트 시 자동)
+    const isAutoHint = state.volume === 'master3' || state.volume === 'week5';
+    document.getElementById('hint-auto-note').style.display = isAutoHint ? 'inline-block' : 'none';
+    document.getElementById('hint-pills').innerHTML = [
+      { id: 'high', label: '도움 많음 (시각 징검다리)' },
+      { id: 'medium', label: '도움 보통 (기호·구조 힌트)' },
+      { id: 'none', label: '도움 없음 (실전)' }
+    ].map(h => `
+      <button type="button" class="pill ${state.hint === h.id && !isAutoHint ? 'active' : ''}" data-hint="${h.id}" ${isAutoHint ? 'disabled' : ''}>${h.label}</button>
+    `).join('');
 
     // 문제 수
-    document.getElementById('count-btns').innerHTML = [8, 12, 16, 20].map(c =>
-      `<button type="button" class="pill-btn ${state.count === c ? 'active' : ''}" data-count="${c}">${c}문제</button>`
-    ).join('');
+    document.getElementById('count-pills').innerHTML = [8, 12, 16, 20].map(c => `
+      <button type="button" class="pill ${state.count === c ? 'active' : ''}" data-count="${c}">${c}문제</button>
+    `).join('');
 
-    // 컬러/흑백 동기화
-    document.body.classList.toggle('bw-mode', !state.colorMode);
-    document.getElementById('chk-color').checked = state.colorMode;
-    document.getElementById('chk-anskey').checked = state.ansKey;
     document.getElementById('sel-volume').value = state.volume;
+    document.getElementById('chk-color').checked = state.colorMode;
+    document.getElementById('chk-ans').checked = state.showAnswerKey;
 
-    // 인쇄 vs 태블릿 표시 전환
-    const isPrint = state.mode === 'print';
-    document.getElementById('volume-wrap').style.display = isPrint ? 'flex' : 'none';
-    document.getElementById('anskey-wrap').style.display = isPrint ? 'inline-flex' : 'none';
-    document.getElementById('sheets-container').style.display = isPrint ? 'flex' : 'none';
-    document.getElementById('tablet-panel').classList.toggle('active', !isPrint);
+    document.getElementById('print-area').style.display = state.mode === 'print' ? 'flex' : 'none';
+    document.getElementById('tablet-area').style.display = state.mode === 'tablet' ? 'block' : 'none';
   }
 
   function renderAll() {
-    renderControls();
-    if (state.mode === 'print') renderPrintSheets();
-    else renderTabletMode();
+    syncControls();
+    if (state.mode === 'print') renderPrintPages();
+    else renderTabletView();
   }
 
-  /* ==========================================================================
-   * 10. 이벤트 리스너
-   * ========================================================================== */
+  /* ================= 9. 이벤트 바인딩 ================= */
   document.addEventListener('click', (e) => {
     const t = e.target;
 
-    // 모드 전환
-    const mBtn = t.closest('[data-mode]');
-    if (mBtn) {
-      state.mode = mBtn.dataset.mode;
-      buildAllPages();
-      return;
-    }
+    const modeBtn = t.closest('[data-mode]');
+    if (modeBtn) { state.mode = modeBtn.dataset.mode; renderAll(); return; }
 
-    // 단계 선택
-    const stBtn = t.closest('[data-stage]');
-    if (stBtn) {
-      state.stage = Number(stBtn.dataset.stage);
-      buildAllPages();
-      return;
-    }
+    const stepBtn = t.closest('[data-step]');
+    if (stepBtn) { state.step = Number(stepBtn.dataset.step); buildAllPages(); return; }
 
-    // 세부 유형 선택
     const subBtn = t.closest('[data-sub]');
-    if (subBtn) {
-      state.subtypes[state.stage] = subBtn.dataset.sub;
-      buildAllPages();
+    if (subBtn) { state.subType = subBtn.dataset.sub; buildAllPages(); return; }
+
+    const hintBtn = t.closest('[data-hint]');
+    if (hintBtn && !hintBtn.disabled) { state.hint = hintBtn.dataset.hint; buildAllPages(); return; }
+
+    const cntBtn = t.closest('[data-count]');
+    if (cntBtn) { state.count = Number(cntBtn.dataset.count); buildAllPages(); return; }
+
+    // 태블릿 동그라미 터치 지우기
+    const dot = t.closest('.interactive-dot');
+    if (dot && state.mode === 'tablet') { dot.classList.toggle('user-slashed'); return; }
+
+    // 태블릿 페이지 탭
+    const tbPg = t.closest('[data-tb-page]');
+    if (tbPg) {
+      state.tablet.pageIdx = Number(tbPg.dataset.tbPage);
+      state.tablet.checked = false;
+      state.tablet.activeKey = null;
+      renderTabletView();
       return;
     }
 
-    // 힌트 선택
-    const hBtn = t.closest('[data-hint]');
-    if (hBtn) {
-      state.hint = hBtn.dataset.hint;
-      if (state.volume === '1' || state.volume === 'repeat5' || state.mode === 'tablet') {
-        state.pages.forEach(pg => { pg.hint = state.hint; });
-      }
-      state.tb.unlocked = {};
-      renderAll();
-      return;
-    }
-
-    // 문제 수 선택
-    const cBtn = t.closest('[data-count]');
-    if (cBtn) {
-      state.count = Number(cBtn.dataset.count);
-      buildAllPages();
-      return;
-    }
-
-    // 태블릿 3단계 기호 잠금 해제
-    const signBtn = t.closest('[data-tb-sign]');
-    if (signBtn) {
-      const idx = Number(signBtn.dataset.idx);
-      const chosen = signBtn.dataset.tbSign;
-      const p = state.pages[0]?.problems[idx];
-      if (!p) return;
+    // 태블릿 Step 3 기호 자물쇠
+    const lockBtn = t.closest('[data-tb-lock]');
+    if (lockBtn) {
+      const i = Number(lockBtn.dataset.tbI);
+      const chosen = lockBtn.dataset.tbLock;
+      const p = state.pages[state.tablet.pageIdx].problems[i];
+      const key = `${state.tablet.pageIdx}_${i}`;
       if (chosen === p.op) {
-        state.tb.unlocked[idx] = true;
-        state.tb.selected = idx;
-        showToast(chosen === '+' ? '맞아요! 파랑 더하기(+) 커져요!' : '맞아요! 빨강 빼기(−) 작아져요!');
-        renderTabletMode();
+        state.tablet.unlocked[key] = true;
+        state.tablet.activeKey = key;
+        showToast(chosen === '+' ? '맞아요! 파랑 더하기(+) 커짐!' : '맞아요! 빨강 빼기(−) 작아짐!');
+        renderTabletView();
       } else {
-        const card = document.getElementById(`tb-card-${idx}`);
+        const card = document.getElementById(`tbc-${i}`);
         if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
-        showToast('기호를 다시 살펴보세요! 파랑(+)인지 빨강(−)인지 확인해요!');
+        showToast('기호를 다시 보세요! 파랑(+)인지 빨강(−)인지 확인해요!');
       }
       return;
     }
 
-    // 태블릿 문제 선택
-    const selBtn = t.closest('[data-tb-sel]');
-    if (selBtn) {
-      const idx = Number(selBtn.dataset.tbSel);
-      const needsLock = state.stage === 3 && (state.hint === 'high' || state.hint === 'medium');
-      if (needsLock && !state.tb.unlocked[idx]) {
-        showToast('먼저 위의 [+ 커져요] 또는 [− 작아져요] 버튼을 눌러주세요!');
-        return;
-      }
-      state.tb.selected = idx;
-      renderTabletMode();
+    if (t.closest('[data-tb-locked]')) {
+      showToast('먼저 위의 [+ 커짐] 또는 [− 작아짐] 버튼을 눌러 자물쇠를 열어주세요!');
       return;
     }
 
-    // 태블릿 키패드 입력
-    const kBtn = t.closest('[data-key]');
-    if (kBtn) {
-      const k = kBtn.dataset.key;
-      const pg = state.pages[0];
-      if (!pg) return;
+    // 태블릿 숫자패드 입력
+    const np = t.closest('[data-np]');
+    if (np) {
+      const k = np.dataset.np;
+      const pg = state.pages[state.tablet.pageIdx];
+      let key = state.tablet.activeKey;
+      if (!key) key = `${state.tablet.pageIdx}_0`;
 
-      if (k === 'newset') {
-        buildAllPages();
-        showToast('새로운 문제가 준비되었어요!');
+      if (k === 'next') {
+        const curIdx = Number(key.split('_')[1]);
+        const nextIdx = (curIdx + 1) % pg.problems.length;
+        state.tablet.activeKey = `${state.tablet.pageIdx}_${nextIdx}`;
+        renderTabletView();
         return;
       }
-      if (k === 'check') {
-        state.tb.checked = true;
-        state.tb.wrongIndices = new Set();
-        pg.problems.forEach((p, idx) => {
-          const val = state.tb.inputs[idx];
-          if (val === undefined || val === '' || Number(val) !== p.ans) {
-            state.tb.wrongIndices.add(idx);
-          }
-        });
-        renderTabletMode();
-        return;
-      }
-      if (k === 'retry') {
-        state.tb.retryOnly = true;
-        state.tb.checked = false;
-        state.tb.wrongIndices.forEach(idx => { state.tb.inputs[idx] = ''; });
-        state.tb.selected = [...state.tb.wrongIndices][0] ?? 0;
-        renderTabletMode();
-        return;
-      }
+      const cur = String(state.tablet.inputs[key] ?? '');
+      if (k === 'del') state.tablet.inputs[key] = cur.slice(0, -1);
+      else state.tablet.inputs[key] = cur.length >= 2 ? k : (cur === '0' ? k : cur + k);
+      state.tablet.checked = false;
+      renderTabletView();
+      return;
+    }
 
-      const idx = state.tb.selected;
-      const needsLock = state.stage === 3 && (state.hint === 'high' || state.hint === 'medium');
-      if (needsLock && !state.tb.unlocked[idx]) {
-        showToast('먼저 기호 버튼을 눌러 자물쇠를 열어주세요!');
-        return;
-      }
+    if (t.id === 'tb-toggle-np') { state.tablet.showNumpad = !state.tablet.showNumpad; renderTabletView(); return; }
+    if (t.id === 'tb-check') { state.tablet.checked = true; renderTabletView(); return; }
+    if (t.id === 'tb-retry') {
+      const pg = state.pages[state.tablet.pageIdx];
+      pg.problems.forEach((p, i) => {
+        const key = `${state.tablet.pageIdx}_${i}`;
+        if (Number(state.tablet.inputs[key]) !== p.ans) state.tablet.inputs[key] = '';
+      });
+      state.tablet.checked = false;
+      renderTabletView();
+      return;
+    }
+    if (t.id === 'tb-new') { buildAllPages(); showToast('새 문제가 준비되었어요!'); return; }
+  });
 
-      const cur = String(state.tb.inputs[idx] ?? '');
-      if (k === 'del') {
-        state.tb.inputs[idx] = cur.slice(0, -1);
-      } else {
-        state.tb.inputs[idx] = cur.length >= 2 ? k : (cur === '0' ? k : cur + k);
-      }
-      state.tb.checked = false;
-      renderTabletMode();
+  document.addEventListener('focusin', (e) => {
+    const inp = e.target.closest('[data-tb-inp]');
+    if (inp) {
+      state.tablet.activeKey = inp.dataset.tbInp;
+      document.querySelectorAll('.tb-input').forEach(el => el.classList.remove('active-focus'));
+      inp.classList.add('active-focus');
     }
   });
 
-  document.getElementById('inp-school').addEventListener('input', (e) => {
-    state.school = e.target.value;
-    if (state.mode === 'print') renderPrintSheets();
+  document.addEventListener('input', (e) => {
+    const inp = e.target.closest('[data-tb-inp]');
+    if (inp) {
+      const clean = inp.value.replace(/[^0-9]/g, '').slice(0, 2);
+      inp.value = clean;
+      state.tablet.inputs[inp.dataset.tbInp] = clean;
+      state.tablet.checked = false;
+    }
   });
 
-  document.getElementById('inp-student').addEventListener('input', (e) => {
-    state.student = e.target.value;
-    if (state.mode === 'print') renderPrintSheets();
-  });
-
-  document.getElementById('sel-volume').addEventListener('change', (e) => {
-    state.volume = e.target.value;
-    buildAllPages();
-  });
-
-  document.getElementById('chk-color').addEventListener('change', (e) => {
-    state.colorMode = e.target.checked;
-    renderAll();
-  });
-
-  document.getElementById('chk-anskey').addEventListener('change', (e) => {
-    state.ansKey = e.target.checked;
-    renderPrintSheets();
-  });
-
-  document.getElementById('btn-gen').addEventListener('click', () => {
-    buildAllPages();
-    showToast('새로운 학습지가 생성되었습니다!');
-  });
-
+  document.getElementById('sel-volume').addEventListener('change', e => { state.volume = e.target.value; buildAllPages(); });
+  document.getElementById('inp-school').addEventListener('input', e => { state.school = e.target.value; if (state.mode === 'print') renderPrintPages(); });
+  document.getElementById('inp-student').addEventListener('input', e => { state.student = e.target.value; if (state.mode === 'print') renderPrintPages(); });
+  document.getElementById('chk-color').addEventListener('change', e => { state.colorMode = e.target.checked; renderAll(); });
+  document.getElementById('chk-ans').addEventListener('change', e => { state.showAnswerKey = e.target.checked; if (state.mode === 'print') renderPrintPages(); });
+  document.getElementById('btn-regen').addEventListener('click', () => { buildAllPages(); showToast('새 문제가 생성되었습니다!'); });
   document.getElementById('btn-print').addEventListener('click', () => {
-    if (state.mode !== 'print') {
-      state.mode = 'print';
-      buildAllPages();
-    }
+    if (state.mode !== 'print') { state.mode = 'print'; renderAll(); }
     setTimeout(() => window.print(), 100);
   });
 
-  // 초기화
-  window.addEventListener('load', () => {
+  window.onload = () => {
     buildAllPages();
-  });
+  };
 })();
 </script>
 </body>
